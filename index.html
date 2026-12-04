@@ -1,0 +1,700 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body>
+<title>สำรวจอาการพาร์กินสัน</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm and careful (health, older readers)
+   IDEA a printed clinic intake sheet; the spiral-drawing test doctors use
+   PICTURE a hand-drawn spiral that draws itself as questions are answered
+   COLOUR white ground, ink near-black green, tulip red (Parkinson's symbol) accent, leaf green support
+   TYPE Anuphan display + IBM Plex Sans Thai text
+   LAYOUT laptop: questions left, sticky spiral panel right; phone: title, spiral band, questions, slim sticky bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121614);--ink:light-dark(#16201b,#eef2ef);--mut:light-dark(#4f5d56,#a9b6af);--line:light-dark(#d9e0dc,#2c3631);--card:light-dark(#f4f7f5,#1b211e);--red:light-dark(#c4122f,#ff6b7f);--leaf:light-dark(#2f6b3a,#7fc48b);--leafbg:light-dark(#e6f1e8,#1d2d21);--warn:light-dark(#fff3e6,#33261a);--warnink:light-dark(#7a3d00,#ffc58a);--sh:light-dark(0 1px 2px rgba(22,32,27,.06),0 1px 2px rgba(0,0,0,.4)),light-dark(0 8px 24px -12px rgba(22,32,27,.18),0 8px 24px -12px rgba(0,0,0,.6))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;line-height:1.2;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(32px,5vw,48px);font-weight:700}
+h2{font-size:clamp(24px,3vw,30px);font-weight:600;margin-bottom:6px}
+.lead{font-size:18px;color:var(--mut);max-width:62ch;margin:12px 0 0}
+.notice{display:flex;gap:12px;background:var(--warn);color:var(--warnink);border-radius:10px;padding:12px 16px;margin-top:18px;max-width:70ch;font-size:16px}
+.notice b{white-space:nowrap;flex:none}
+.grid{display:grid;gap:clamp(24px,4vw,56px)}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1fr) 340px}.side{position:sticky;top:16px;align-self:start}}
+.sec{margin-bottom:36px}
+.sec p.sub{color:var(--mut);margin:0 0 14px;font-size:16px}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;box-shadow:var(--sh);transition:border-color .2s}
+.q.done{border-color:color-mix(in srgb,var(--leaf) 45%,var(--line))}
+.q.done .n::after{content:'✓';margin-left:4px;color:var(--leaf)}
+.q .t{font-weight:500;margin:0 0 4px}
+.q .n{font-family:Anuphan,sans-serif;color:var(--red);font-weight:700;margin-right:6px}
+.q .h{color:var(--mut);font-size:15px;margin:0 0 10px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:360px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opts span{display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:100%;padding:8px 6px;cursor:pointer;border:1.5px solid var(--line);border-radius:999px;font-size:16px;background:var(--bg);transition:background .15s,border-color .15s,transform .1s}
+.opts label:active span{transform:scale(.97)}
+.opts label:hover span{border-color:var(--mut)}
+.opts input:focus-visible+span{outline:3px solid var(--leaf);outline-offset:2px}
+.opts input:checked+span{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.opts input[value=y]:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.side .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--sh)}
+.fig{position:relative;aspect-ratio:1;max-width:260px;margin:0 auto}
+.fig svg,.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.fig canvas{opacity:0;transition:opacity .4s}.fig.gl canvas{opacity:1}.fig.gl svg{opacity:0}
+.count{text-align:center;font-family:Anuphan,sans-serif;font-size:20px;font-weight:600;margin:8px 0 2px}
+.count small{display:block;font:400 15px "IBM Plex Sans Thai",sans-serif;color:var(--mut)}
+.btn{display:block;width:100%;font:600 17px Anuphan,sans-serif;padding:14px;border-radius:10px;border:0;background:var(--red);color:#fff;cursor:pointer;margin-top:14px;min-height:48px;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--red) 70%,transparent);transition:filter .15s,transform .1s}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.bar{display:none}
+@media(max-width:899px){.side{order:-1}.side .fig{max-width:170px}.bar{display:flex;position:fixed;left:0;right:0;bottom:0;gap:12px;align-items:center;background:var(--bg);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:5}.bar .p{flex:1;font-size:15px}.bar .btn{width:auto;margin:0;padding:10px 18px}body{padding-bottom:80px}.side .btn{display:none}}
+#result{scroll-margin-top:16px}
+.verdict{border-radius:14px;padding:22px;margin:16px 0}
+.verdict h3{font-size:26px;margin-bottom:6px}
+.v-high{background:color-mix(in srgb,var(--red) 12%,var(--bg));border-left:6px solid var(--red)}
+.v-mid{background:var(--warn);border-left:6px solid var(--warnink)}
+.v-low{background:var(--leafbg);border-left:6px solid var(--leaf)}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:16px 0}
+.tally div{background:var(--card);border-radius:10px;padding:14px}
+.tally b{display:block;font:700 34px/1 Anuphan,sans-serif}
+.tally span{color:var(--mut);font-size:15px}
+ul.list{padding-left:1.2em}ul.list li{margin:4px 0}
+.next{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));margin-top:12px}
+.next div{border:1px solid var(--line);border-radius:10px;padding:16px}
+.next h4{font:600 18px Anuphan,sans-serif;margin:0 0 6px}
+.next p{margin:0;font-size:16px}
+.emg{background:var(--red);color:#fff;border-radius:10px;padding:14px 18px;margin-top:16px}
+.src{border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+.src ol{padding-left:1.3em}.src li{margin:6px 0}
+.src a{color:var(--leaf);overflow-wrap:anywhere}
+.tests{background:var(--card)}
+.tgrid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:20px}
+.tcard{background:var(--bg);border:1px solid var(--line);box-shadow:var(--sh);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.tcard h3{font-size:21px}.tcard .h{margin:0}
+.hands{display:flex;gap:8px;flex-wrap:wrap}
+.hands label{position:relative}.hands input{position:absolute;opacity:0;inset:0;margin:0}
+.hands span{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;cursor:pointer}
+.hands input:checked+span{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.hands input:focus-visible+span{outline:3px solid var(--leaf);outline-offset:2px}
+.pad{width:100%;aspect-ratio:1;background:var(--card);border-radius:10px;touch-action:none;cursor:crosshair}
+.cam{position:relative;aspect-ratio:4/3;background:#0d1210;border-radius:10px;overflow:hidden}
+.cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.camtxt{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:rgba(0,0,0,.55);color:#fff;font-size:15px}
+.axc{width:100%;height:180px;background:var(--card);border-radius:10px}
+.out{font-size:16px}.out:empty{display:none}
+.out dl{display:grid;grid-template-columns:auto auto;gap:2px 12px;margin:0}.out dt{color:var(--mut)}.out dd{margin:0;text-align:right;font-weight:600;white-space:nowrap}
+.out .err{color:var(--warnink);background:var(--warn);padding:10px 12px;border-radius:8px}
+.cmp{width:100%;border-collapse:collapse;background:var(--bg);border-radius:10px}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}.cmp td+td,.cmp th+th{text-align:right;white-space:nowrap}
+@media(max-width:600px){.tally{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tally div{padding:10px}.tally b{font-size:26px}.tally span{font-size:13px;display:block;line-height:1.35}.cmp th,.cmp td{padding:8px 6px;font-size:14px}.verdict{padding:18px}.verdict h3{font-size:22px}.tcard{padding:16px}}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.lang{display:inline-flex;flex:none;border:1.5px solid var(--line);border-radius:999px;padding:3px;background:var(--bg)}
+.lang button{font:600 15px "IBM Plex Sans Thai",sans-serif;min-width:52px;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.guide{margin-top:22px}.guide h2{font-size:22px;margin-bottom:10px}
+.guide ol{list-style:none;counter-reset:g;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.guide li{counter-increment:g;position:relative;background:var(--card);border-radius:14px;padding:14px 16px 14px 58px;font-size:16px}
+.guide li::before{content:counter(g);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font:700 17px/32px Anuphan,sans-serif;text-align:center}
+.guide li b{display:block;font-family:Anuphan,sans-serif;font-size:17px}.guide li span{color:var(--mut)}
+.guide a{color:var(--leaf);font-weight:600;white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.acts .btn{width:auto;margin:0;padding:12px 20px}
+.btn.danger{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,var(--line))}
+.actmsg{min-height:1.5em;color:var(--leaf);font-weight:600;margin:8px 0 0}
+.htab{width:100%;border-collapse:collapse;margin-top:12px}.htab th,.htab td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.hb{display:inline-block;height:8px;border-radius:4px;background:var(--red);margin-left:6px;vertical-align:middle}
+.lv-high{color:var(--red);font-weight:600}.lv-mid{color:var(--warnink);font-weight:600}.lv-low{color:var(--leaf);font-weight:600}
+#installBtn{font:600 15px "IBM Plex Sans Thai",sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--leaf);background:var(--leafbg);color:var(--leaf);cursor:pointer}
+.tops{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;flex:none}
+@media(max-width:600px){.acts .btn{flex:1 1 100%}.htab th,.htab td{padding:6px 5px;font-size:13px}}
+.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:48px;border-radius:10px;-webkit-tap-highlight-color:transparent}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h2{margin:0;flex:1}
+.fold>summary::after{content:'';flex:none;width:12px;height:12px;border-right:2.5px solid var(--mut);border-bottom:2.5px solid var(--mut);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s;margin-right:6px}
+.fold[open]>summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.fold>summary:hover::after{border-color:var(--ink)}
+.fold>summary:focus-visible{outline:3px solid var(--leaf);outline-offset:4px}
+.fold[open]>summary{margin-bottom:6px}
+.sec.fold{margin-bottom:20px}.sc{flex:none;font:600 15px "IBM Plex Sans Thai",sans-serif;color:var(--mut);background:var(--card);border-radius:999px;padding:2px 10px}
+@media print{details.fold>*{display:block}}
+@media(min-width:600px) and (max-width:899px){.side .panel{display:grid;grid-template-columns:170px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:24px}.side .fig{width:170px;grid-row:1/3}.side .count{text-align:left;font-size:22px;align-self:end}}
+@media(max-width:599px){.top{flex-direction:column-reverse;gap:10px}.tops{align-self:flex-end}h1{font-size:27px}}
+.stepnav{display:none}
+form.step .q{display:none}form.step .q.cur{display:block;padding:22px 20px;animation:qin .25s ease}
+form.step .q.cur .t{font-size:20px;line-height:1.45}form.step .q.cur .opts{max-width:none;gap:10px}form.step .q.cur .opts span{min-height:56px;font-size:18px}
+form.step .sec:not(.cursec){display:none}form.step .sec>summary{pointer-events:none}form.step .sec>summary::after{display:none}
+form.step .stepnav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:4px}
+form.step .stepnav .btn{margin:0;min-height:52px}#pos{font:600 16px Anuphan,sans-serif;color:var(--mut);white-space:nowrap}
+.stepnav .btn:disabled{opacity:.4;cursor:default}
+.formfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}.formfoot .btn{width:auto;margin:0;padding:10px 18px}
+.linkbtn{background:none;border:0;padding:10px 0;min-height:44px;font:600 16px "IBM Plex Sans Thai",sans-serif;color:var(--leaf);text-decoration:underline;cursor:pointer}
+@keyframes qin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="band"><div class="wrap">
+  <div class="top"><h1>แบบสำรวจอาการเบื้องต้น<br>โรคพาร์กินสัน</h1><div class="tops"><button type="button" id="installBtn" hidden>ติดตั้งเป็นแอป</button><div class="lang" role="group" aria-label="Language / ภาษา" translate="no"><button type="button" data-l="th" aria-pressed="true">ไทย</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div></div>
+  <p class="lead">ตอบคำถาม 19 ข้อเกี่ยวกับอาการที่สังเกตได้ในช่วงหลายเดือนที่ผ่านมา ใช้เวลาประมาณ 5 นาที คำตอบอยู่ในเครื่องของคุณเท่านั้น ไม่มีการส่งข้อมูลไปที่ใด และจะบันทึกไว้ในเครื่องเฉพาะเมื่อคุณกดบันทึก</p>
+  <div class="notice" role="note"><b>โปรดทราบ</b><span>แบบสำรวจนี้ไม่ใช่การวินิจฉัยโรค และไม่สามารถบอกได้ว่าคุณเป็นหรือไม่เป็นโรคพาร์กินสัน การวินิจฉัยต้องทำโดยแพทย์ผู้เชี่ยวชาญด้านระบบประสาทเท่านั้น</span></div>
+  <details class="guide fold" open>
+    <summary><h2>วิธีใช้งาน</h2></summary>
+    <ol>
+      <li><b>ตอบคำถาม 19 ข้อ</b><span>เลือก ใช่ ไม่ใช่ หรือไม่แน่ใจ ตามอาการในช่วงหลายเดือนที่ผ่านมา ถ้าไม่แน่ใจลองถามคนใกล้ชิด</span></li>
+      <li><b>กดปุ่ม “ดูผลสรุป”</b><span>ปุ่มสีแดงอยู่ด้านขวาบนคอมพิวเตอร์ หรือด้านล่างจอบนมือถือ</span></li>
+      <li><b>ลองแบบทดสอบการเคลื่อนไหว</b><span>ไม่บังคับ ทำทั้งมือขวาและมือซ้ายแล้วดูตารางเปรียบเทียบ</span> <a href="#tests">ไปที่แบบทดสอบ</a></li>
+    </ol>
+  </details>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap grid">
+  <form id="f" novalidate>
+    <div id="qs"></div>
+    <div class="stepnav"><button type="button" class="btn ghost" id="prev">ก่อนหน้า</button><span id="pos" aria-live="polite"></span><button type="button" class="btn" id="next">ถัดไป</button></div>
+    <div class="formfoot"><button type="button" class="linkbtn" id="mode"></button><button type="button" class="btn ghost" id="reset">ล้างคำตอบทั้งหมด</button></div>
+  </form>
+  <aside class="side"><div class="panel">
+    <div class="fig" id="fig" aria-hidden="true"><canvas id="gl"></canvas><svg id="sp" viewBox="-110 -110 220 220"></svg></div>
+    <p class="count" id="cnt"></p>
+    <button type="button" class="btn" id="go1">ดูผลสรุป</button>
+  </div></aside>
+</div></main>
+
+<div class="bar"><div class="p" id="cnt2"></div><button type="button" class="btn" id="go2">ดูผลสรุป</button></div>
+
+<section class="band" id="result" hidden><div class="wrap" id="res" aria-live="polite"></div></section>
+
+<section class="band tests" id="tests"><div class="wrap"><details class="fold" id="testsd">
+  <summary><h2>แบบทดสอบการเคลื่อนไหว (ทดลอง)</h2></summary>
+  <p class="lead" style="margin-top:4px">วัดการเคลื่อนไหวด้วยหน้าจอสัมผัส กล้อง และเซนเซอร์ของมือถือ ทุกอย่างประมวลผลในเครื่องของคุณ ไม่มีการบันทึกภาพหรือส่งข้อมูลออกไป ตัวเลขที่ได้ใช้ดูแนวโน้มและเปรียบเทียบมือซ้ายกับขวาเท่านั้น ยังไม่มีเกณฑ์ปกติที่ยืนยันแล้ว</p>
+  <div class="tgrid">
+    <article class="tcard">
+      <h3>1. วาดเส้นก้นหอย</h3>
+      <p class="h">ใช้นิ้วหรือปากกาลากตามเส้นจาง ๆ จากจุดกลางออกไปด้านนอกโดยไม่ยกนิ้ว ทำมือขวาแล้วทำมือซ้าย</p>
+      <div class="hands"><label><input type="radio" name="sph" value="R" checked><span>มือขวา</span></label><label><input type="radio" name="sph" value="L"><span>มือซ้าย</span></label></div>
+      <canvas id="spc" class="pad" width="600" height="600" aria-label="พื้นที่วาดเส้นก้นหอย"></canvas>
+      <button type="button" class="btn ghost" id="spclear">วาดใหม่</button>
+      <div class="out" id="spout" aria-live="polite"></div>
+    </article>
+    <article class="tcard">
+      <h3>2. เคาะนิ้วหน้ากล้อง</h3>
+      <p class="h">ยกมือให้กล้องเห็นทั้งมือ แตะปลายนิ้วโป้งกับนิ้วชี้ให้เร็วและกว้างที่สุดต่อเนื่อง 10 วินาที (คล้ายท่าทดสอบ finger tapping ที่แพทย์ใช้)</p>
+      <div class="hands"><label><input type="radio" name="tph" value="R" checked><span>มือขวา</span></label><label><input type="radio" name="tph" value="L"><span>มือซ้าย</span></label></div>
+      <div class="cam"><video id="vid" playsinline muted></video><canvas id="ov"></canvas><div class="camtxt" id="camtxt">กล้องยังไม่เปิด</div></div>
+      <button type="button" class="btn" id="tpgo">เปิดกล้องและเริ่ม</button>
+      <div class="out" id="tpout" aria-live="polite"></div>
+    </article>
+    <article class="tcard">
+      <h3>3. วัดอาการสั่นด้วยมือถือ</h3>
+      <p class="h">ถือมือถือไว้ในมือข้างที่ต้องการทดสอบ นิ่ง ๆ 15 วินาที เซนเซอร์จะวัดการสั่นทั้ง 3 แกน (X Y Z)</p>
+      <div class="hands"><label><input type="radio" name="trh" value="R" checked><span>มือขวา</span></label><label><input type="radio" name="trh" value="L"><span>มือซ้าย</span></label></div>
+      <div class="hands"><label><input type="radio" name="trm" value="rest" checked><span>วางมือบนตัก</span></label><label><input type="radio" name="trm" value="post"><span>เหยียดแขนตรง</span></label></div>
+      <canvas id="axc" class="axc" aria-label="กราฟการสั่น 3 แกน"></canvas>
+      <button type="button" class="btn" id="trgo">เริ่มวัด 15 วินาที</button>
+      <div class="out" id="trout" aria-live="polite"></div>
+    </article>
+  </div>
+  <h3 style="font-size:22px;margin-top:28px">ผลเปรียบเทียบซ้าย/ขวา</h3>
+  <div class="scroll"><table class="cmp"><thead><tr><th>การทดสอบ</th><th>มือขวา</th><th>มือซ้าย</th></tr></thead><tbody id="cmp"></tbody></table></div>
+  <p class="h" style="margin-top:10px">อาการของโรคพาร์กินสันมักเริ่มที่ร่างกายซีกเดียว ความต่างระหว่างสองข้างจึงน่าสนใจกว่าตัวเลขของข้างใดข้างหนึ่ง ทั้งนี้ผลขึ้นกับอุปกรณ์ แสง และวิธีทำมาก หากผลต่างกันชัดเจนหรือรู้สึกผิดปกติ ควรปรึกษาแพทย์</p>
+</details></div></section>
+
+<section class="band" id="hist"><div class="wrap"><details class="fold" id="histd">
+  <summary><h2>ผลที่บันทึกไว้ในเครื่องนี้</h2></summary>
+  <p class="lead" style="margin-top:4px">กดบันทึกหลังทำแบบสำรวจหรือแบบทดสอบ เพื่อดูแนวโน้มเมื่อทำซ้ำในวันอื่น ข้อมูลเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น ไม่มีการส่งออกไป</p>
+  <div class="acts"><button type="button" class="btn" data-act="save">บันทึกผลวันนี้</button><button type="button" class="btn ghost" data-act="pdf">ดาวน์โหลด PDF ให้แพทย์ดู</button><button type="button" class="btn ghost danger" id="hclear">ลบข้อมูลที่บันทึกทั้งหมด</button></div>
+  <p class="actmsg" role="status"></p>
+  <div id="hbody"></div>
+</details></div></section>
+<section class="band src"><div class="wrap"><details class="fold">
+  <summary><h2 style="color:var(--ink)">ที่มาของคำถามและแบบทดสอบ</h2></summary>
+  <p>ข้อคำถามแปลและเรียบเรียงเป็นภาษาไทยจากแบบคัดกรองที่ตีพิมพ์ในวารสารวิชาการ ฉบับแปลนี้ยังไม่ผ่านการศึกษาความแม่นยำในคนไทย และเกณฑ์สรุปผลเป็นเกณฑ์อย่างง่ายที่ใช้แนะนำว่าควรไปพบแพทย์หรือไม่เท่านั้น</p>
+  <ol>
+    <li>Duarte J, et al. Screening Parkinson's disease: a validated questionnaire of high specificity and sensitivity. <i>Mov Disord</i> 1995;10(5):643–649. (แบบคัดกรอง 9 ข้อที่พัฒนาจากแบบสอบถามของ Tanner และคณะ: ข้อ 1–9) <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Screening+Parkinson%27s+disease+a+validated+questionnaire+of+high+specificity+and+sensitivity">PubMed</a></li>
+    <li>Postuma RB, et al. MDS clinical diagnostic criteria for Parkinson's disease. <i>Mov Disord</i> 2015;30(12):1591–1601. (อาการหลัก: เคลื่อนไหวช้า แข็งเกร็ง สั่นขณะพัก: ข้อ 10–11) <a href="https://pubmed.ncbi.nlm.nih.gov/?term=MDS+clinical+diagnostic+criteria+for+Parkinson%27s+disease">PubMed</a></li>
+    <li>Chaudhuri KR, et al. The NMSQuest study: international multicenter pilot study of the first comprehensive self-completed nonmotor symptoms questionnaire for Parkinson's disease. <i>Mov Disord</i> 2006;21(7):916–923. (อาการนอกระบบการเคลื่อนไหว: ข้อ 12–19) <a href="https://pubmed.ncbi.nlm.nih.gov/?term=NMSQuest+nonmotor+symptoms+questionnaire+Parkinson%27s+Chaudhuri+2006">PubMed</a></li>
+    <li>Postuma RB, et al. A single-question screen for REM sleep behavior disorder: a multicenter validation study (RBD1Q). <i>Mov Disord</i> 2012;27(7):913–916. (ข้อ 14) <a href="https://pubmed.ncbi.nlm.nih.gov/?term=single-question+screen+for+REM+sleep+behavior+disorder+multicenter+validation">PubMed</a></li>
+    <li>Berg D, et al. MDS research criteria for prodromal Parkinson's disease. <i>Mov Disord</i> 2015;30(12):1600–1611. (การจัดน้ำหนักอาการนำ เช่น RBD, การดมกลิ่นลดลง, ท้องผูก) <a href="https://pubmed.ncbi.nlm.nih.gov/?term=MDS+research+criteria+for+prodromal+Parkinson%27s+disease">PubMed</a></li>
+    <li>Goetz CG, et al. Movement Disorder Society-sponsored revision of the Unified Parkinson's Disease Rating Scale (MDS-UPDRS). <i>Mov Disord</i> 2008;23(15):2129–2170. (ท่าเคาะนิ้ว ข้อ 3.4: ดูความเร็ว ระยะ และการแคบลงเรื่อย ๆ) <a href="https://pubmed.ncbi.nlm.nih.gov/?term=MDS-UPDRS+Goetz+2008+clinimetric">PubMed</a></li>
+    <li>Pullman SL. Spiral analysis: a new technique for measuring tremor with a digitizing tablet. <i>Mov Disord</i> 1998;13 Suppl 3:85–89. (การวาดก้นหอย) <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Spiral+analysis+a+new+technique+for+measuring+tremor+with+a+digitizing+tablet">PubMed</a></li>
+    <li>Deuschl G, et al. Consensus statement of the Movement Disorder Society on tremor. <i>Mov Disord</i> 1998;13 Suppl 3:2–23. (ช่วงความถี่ของอาการสั่น) <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Consensus+statement+of+the+Movement+Disorder+Society+on+tremor">PubMed</a></li>
+  </ol>
+</details></div></section>
+
+<script>
+{
+const S=[
+ {id:'m',h:'อาการด้านการเคลื่อนไหว',sub:'สังเกตจากตัวเอง หรือคนใกล้ชิดเคยทักว่า…',q:[
+  ['ลุกขึ้นจากเก้าอี้ได้ยากกว่าเดิม','เช่น ต้องใช้มือดันหรือต้องพยายามหลายครั้ง'],
+  ['ลายมือเล็กลงหรือเบียดกันกว่าเดิม','ตัวหนังสืออาจเล็กลงเรื่อย ๆ เมื่อเขียนไปจนจบบรรทัด'],
+  ['มีคนบอกว่าเสียงพูดเบาลงหรือฟังไม่ค่อยชัด',''],
+  ['การทรงตัวไม่ค่อยดี เซหรือล้มง่ายขึ้น',''],
+  ['เท้าเหมือนติดพื้นชั่วขณะ','มักเกิดตอนเริ่มออกเดิน กลับตัว หรือเดินผ่านประตู'],
+  ['สีหน้าดูเรียบเฉย แสดงอารมณ์น้อยลง','คนรอบข้างอาจทักว่าดูไม่ยิ้มหรือดูเหม่อ'],
+  ['มือ แขน หรือขาสั่นขณะอยู่เฉย ๆ','เช่น มือสั่นตอนวางบนตักแล้วหยุดสั่นเมื่อหยิบของ'],
+  ['ติดกระดุมหรือทำงานที่ใช้นิ้วละเอียดได้ยากขึ้น',''],
+  ['เดินก้าวสั้นลง ลากเท้า หรือแกว่งแขนน้อยลงข้างหนึ่ง',''],
+  ['เคลื่อนไหวช้าลงจนทำกิจวัตรประจำวันใช้เวลานานขึ้น','เช่น แต่งตัว อาบน้ำ กินข้าว'],
+  ['รู้สึกแขน ขา หรือคอแข็งเกร็ง ฝืด ๆ',''],
+ ]},
+ {id:'n',h:'อาการนอกระบบการเคลื่อนไหว',sub:'อาการเหล่านี้อาจเกิดก่อนอาการด้านการเคลื่อนไหวได้หลายปี แต่ก็พบได้บ่อยจากสาเหตุอื่น',q:[
+  ['จมูกได้กลิ่นน้อยลงหรือแยกกลิ่นไม่ค่อยได้','โดยไม่ได้เป็นหวัดหรือภูมิแพ้คัดจมูก'],
+  ['ท้องผูก ขับถ่ายน้อยกว่า 3 ครั้งต่อสัปดาห์ หรือต้องเบ่งมาก',''],
+  ['เคยมีคนบอก หรือคุณสงสัยเองว่า ขยับตัวตามความฝันขณะหลับ','เช่น ต่อย เตะ โบกแขน หรือตะโกนออกมาขณะฝัน'],
+  ['ง่วงนอนกลางวันมากผิดปกติ หรือเผลอหลับโดยไม่ตั้งใจ',''],
+  ['หน้ามืดหรือเวียนศีรษะเมื่อลุกขึ้นยืน',''],
+  ['รู้สึกเศร้า หมดความสนใจ หรือวิตกกังวลมากกว่าเดิม',''],
+  ['ปวดปัสสาวะแบบต้องรีบเข้าห้องน้ำ หรือตื่นมาปัสสาวะกลางคืนบ่อย',''],
+  ['น้ำลายไหลออกมาที่มุมปากในตอนกลางวัน',''],
+ ]}];
+const Q=[];S.forEach(s=>s.q.forEach(([t,h])=>Q.push({s:s.id,t,h})));
+const RBD=13,TREMOR=6,N=Q.length;
+const esc=x=>x.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let k=0;
+document.getElementById('qs').innerHTML=S.map(s=>`<details class="sec fold" open><summary><h2>${s.h}</h2><span class="sc" data-s="${s.id}"></span></summary><p class="sub">${s.sub}</p>${s.q.map(([t,h])=>{const i=k++;return `<div class="q" role="radiogroup" aria-labelledby="l${i}"><p class="t" id="l${i}"><span class="n">${i+1}</span>${esc(t)}</p>${h?`<p class="h">${esc(h)}</p>`:''}<div class="opts">${[['y','ใช่'],['n','ไม่ใช่'],['u','ไม่แน่ใจ']].map(([v,l])=>`<label><input type="radio" name="q${i}" id="q${i}${v}" value="${v}"><span>${l}</span></label>`).join('')}</div></div>`}).join('')}</details>`).join('');
+
+// Archimedes spiral: the drawing test neurologists ask patients to do
+const sp=document.getElementById('sp');
+const pts=[];for(let a=0;a<=6*Math.PI*2;a+=.08){const r=4+a*2.6;pts.push([r*Math.cos(a),r*Math.sin(a)])}
+const d='M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L');
+sp.innerHTML=`<path d="${d}" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/><path id="ink" d="${d}" fill="none" stroke="var(--leaf)" stroke-width="5" stroke-linecap="round" style="transition:stroke-dashoffset .5s ease"/><circle r="6" fill="var(--red)"/>`;
+const ink=document.getElementById('ink'),L=ink.getTotalLength();ink.style.strokeDasharray=L;ink.style.strokeDashoffset=L;
+
+const ans=()=>Q.map((_,i)=>{const e=document.querySelector(`input[name=q${i}]:checked`);return e?e.value:null});
+function upd(){const a=ans(),done=a.filter(Boolean).length;document.querySelectorAll('.sc').forEach(el=>{const ix=Q.map((q,i)=>i).filter(i=>Q[i].s===el.dataset.s);el.textContent=ix.filter(i=>a[i]).length+'/'+ix.length});document.querySelectorAll('.q').forEach((el,i)=>el.classList.toggle('done',!!a[i]));window.dispatchEvent(new CustomEvent('pdprogress',{detail:done/N}));window.pdP=done/N;ink.style.strokeDashoffset=L*(1-done/N);
+ const t=`ตอบแล้ว ${done} จาก ${N} ข้อ`;document.getElementById('cnt').innerHTML=`${t}<small>${done<N?'ข้อที่ยังไม่ตอบจะนับเป็น “ไม่ใช่”':'ครบทุกข้อแล้ว'}</small>`;document.getElementById('cnt2').textContent=t}
+document.getElementById('f').addEventListener('change',upd);upd();
+
+function calc(){const a=ans();
+ const yes=s=>Q.map((q,i)=>i).filter(i=>Q[i].s===s&&a[i]==='y');
+ const uns=Q.map((q,i)=>i).filter(i=>a[i]==='u');
+ const m=yes('m'),n=yes('n');
+ // shortcut: simple rule of thumb, not a validated Thai cutoff; replace if a validated scoring is adopted
+ let lv,title,txt;
+ if(m.length>=2||m.includes(TREMOR)||a[RBD]==='y'){lv='high';title='ควรไปพบแพทย์เพื่อตรวจเพิ่มเติม';txt='คุณมีอาการบางอย่างที่แพทย์มักอยากตรวจดูให้ละเอียด แนะนำให้นัดพบแพทย์อายุรกรรมประสาท (ประสาทวิทยา) และนำผลสรุปนี้ไปให้แพทย์ดู อาการเหล่านี้เกิดจากสาเหตุอื่นได้มาก และหลายสาเหตุรักษาได้'}
+ else if(m.length===1||n.length>=2){lv='mid';title='ควรสังเกตอาการต่อไป';txt='พบอาการบางข้อ ซึ่งพบได้บ่อยในคนทั่วไปและเกิดได้จากหลายสาเหตุ แนะนำให้จดบันทึกอาการ ถ้าเป็นมากขึ้นหรือมีอาการใหม่ ให้ปรึกษาแพทย์ และอาจเล่าให้แพทย์ฟังในการตรวจสุขภาพครั้งถัดไป'}
+ else{lv='low';title='ไม่พบอาการเด่นจากแบบสำรวจนี้';txt='จากคำตอบไม่พบอาการที่น่ากังวลเป็นพิเศษ หากคุณหรือคนใกล้ชิดยังกังวลอยู่ หรือมีอาการเปลี่ยนแปลงในอนาคต สามารถปรึกษาแพทย์ได้เสมอ'}
+ return{a,m,n,uns,lv,title,txt}}
+window.pdCalc=()=>{const c=calc();return{lv:c.lv,title:c.title,m:c.m.length,n:c.n.length,u:c.uns.length,done:c.a.filter(Boolean).length,yes:[...c.m,...c.n].map(i=>({i:i+1,t:Q[i].t}))}};
+function show(){const {a,m,n,uns,lv,title,txt}=calc();
+ const li=ix=>ix.length?`<ul class="list">${ix.map(i=>`<li>${i+1}. ${esc(Q[i].t)}</li>`).join('')}</ul>`:'<p style="color:var(--mut)">ไม่มี</p>';
+ document.getElementById('res').innerHTML=`<h2>ผลสรุปของคุณ</h2>
+ <div class="verdict v-${lv}"><h3>${title}</h3><p style="margin:0">${txt}</p></div>
+ <div class="tally"><div><b>${m.length}<small style="font-size:18px"> / ${S[0].q.length}</small></b><span>อาการด้านการเคลื่อนไหวที่ตอบ “ใช่”</span></div><div><b>${n.length}<small style="font-size:18px"> / ${S[1].q.length}</small></b><span>อาการนอกระบบการเคลื่อนไหวที่ตอบ “ใช่”</span></div><div><b>${uns.length}</b><span>ข้อที่ “ไม่แน่ใจ” ลองถามคนใกล้ชิด</span></div></div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:24px"><div><h3 style="font-size:20px">ด้านการเคลื่อนไหว</h3>${li(m)}</div><div><h3 style="font-size:20px">นอกระบบการเคลื่อนไหว</h3>${li(n)}</div></div>
+ <h3 style="font-size:22px;margin-top:24px">สิ่งที่ควรทำต่อ</h3>
+ <div class="next"><div><h4>จดอาการไว้</h4><p>เริ่มเป็นเมื่อไร เป็นข้างเดียวหรือสองข้าง เป็นมากขึ้นหรือไม่ ใช้ยาอะไรอยู่บ้าง ข้อมูลนี้ช่วยแพทย์ได้มาก</p></div><div><h4>พบแพทย์ประสาทวิทยา</h4><p>เริ่มได้ที่แผนกอายุรกรรมของโรงพยาบาลใกล้บ้าน แพทย์จะส่งต่อไปยังแพทย์ประสาทวิทยาหากจำเป็น</p></div><div><h4>พาคนใกล้ชิดไปด้วย</h4><p>คนในครอบครัวมักเห็นอาการที่เราไม่ทันสังเกต เช่น ท่าเดิน สีหน้า หรือพฤติกรรมขณะหลับ</p></div></div>
+ <div class="emg"><b>ถ้ามีอาการเฉียบพลัน</b> เช่น แขนขาอ่อนแรงครึ่งซีก ปากเบี้ยว พูดไม่ชัดทันที อาจเป็นโรคหลอดเลือดสมอง ให้โทร <b>1669</b> ทันที</div>
+ <p style="color:var(--mut);font-size:15px;margin-top:16px">ผลนี้คำนวณในเครื่องของคุณเท่านั้น และจะไม่ถูกเก็บไว้ เว้นแต่คุณกดบันทึก ไม่ใช่การวินิจฉัยทางการแพทย์</p>
+ <div class="acts"><button type="button" class="btn" data-act="save">บันทึกผลนี้ไว้ในเครื่อง</button><button type="button" class="btn ghost" data-act="pdf">ดาวน์โหลด PDF ให้แพทย์ดู</button><button type="button" class="btn ghost" id="again">กลับไปแก้คำตอบ</button></div><p class="actmsg" role="status"></p>`;
+ const r=document.getElementById('result');r.hidden=false;r.scrollIntoView({behavior:'smooth'});
+ document.getElementById('again').onclick=()=>{if(step)go(0);document.getElementById('f').scrollIntoView({behavior:'smooth'})};
+}
+['go1','go2'].forEach(id=>document.getElementById(id).onclick=show);
+document.getElementById('reset').onclick=()=>{document.getElementById('f').reset();document.getElementById('result').hidden=true;upd();go(0);window.scrollTo({top:0,behavior:'smooth'})};
+// one-question-at-a-time on phones/tablets (or when chosen); full list on wide screens
+const F=document.getElementById('f'),QS=[...F.querySelectorAll('.q')],mq=matchMedia('(max-width: 899px)');let cur=0,step=false,pref=null;
+try{pref=localStorage.getItem('pdmode')}catch(e){}
+function go(i){cur=Math.max(0,Math.min(N-1,i));QS.forEach((q,j)=>q.classList.toggle('cur',j===cur));
+ F.querySelectorAll('.sec').forEach(x=>{x.classList.toggle('cursec',x.contains(QS[cur]));if(step)x.open=true});
+ document.getElementById('pos').textContent=`ข้อ ${cur+1} / ${N}`;document.getElementById('prev').disabled=cur===0;
+ document.getElementById('next').textContent=cur===N-1?'ดูผลสรุป':'ถัดไป'}
+function apply(){step=pref?pref==='step':mq.matches;F.classList.toggle('step',step);document.getElementById('mode').textContent=step?'ดูทุกข้อในหน้าเดียว':'ตอบทีละข้อ';go(cur)}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>cur===N-1?show():go(cur+1);
+document.getElementById('mode').onclick=()=>{pref=step?'list':'step';try{localStorage.setItem('pdmode',pref)}catch(e){}apply();F.scrollIntoView({block:'start'})};
+mq.addEventListener?.('change',apply);
+F.addEventListener('change',e=>{if(step&&QS[cur].contains(e.target)&&cur<N-1){const at=cur;setTimeout(()=>{if(cur===at)go(cur+1)},350)}});
+apply();
+}
+</script>
+<script>
+{
+// ---- pure analysis (exposed as window.PDT for the self-check) ----
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const sd=a=>{const m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)**2)))};
+// power spectrum by plain DFT at 0.25 Hz steps; fine for <2000 samples
+function spectrum(x,fs,f0=1,f1=15){const m=mean(x),y=x.map(v=>v-m),out=[];for(let f=f0;f<=f1+1e-9;f+=.25){let re=0,im=0;for(let i=0;i<y.length;i++){const a=2*Math.PI*f*i/fs;re+=y[i]*Math.cos(a);im-=y[i]*Math.sin(a)}out.push([f,(re*re+im*im)/y.length])}return out}
+function tremor(t,ax,ay,az){const dur=(t[t.length-1]-t[0])/1000,fs=(t.length-1)/dur;
+ const axes=[ax,ay,az].map(a=>({rms:sd(a),sp:spectrum(a,fs)}));
+ const tot=axes[0].sp.map((p,i)=>[p[0],p[1]+axes[1].sp[i][1]+axes[2].sp[i][1]]);
+ const pk=tot.reduce((b,p)=>p[1]>b[1]?p:b),all=tot.reduce((s,p)=>s+p[1],0),band=tot.filter(p=>p[0]>=3.5&&p[0]<=7.5).reduce((s,p)=>s+p[1],0);
+ return{fs,rms:axes.map(a=>a.rms),peak:pk[0],band:all?band/all:0}}
+function taps(t,d){if(d.length<10)return null;const lo=Math.min(...d),hi=Math.max(...d),th=lo+(hi-lo)*.3,hy=(hi-lo)*.08;let open=d[0]>th,cur=0,amps=[],times=[];
+ for(let i=0;i<d.length;i++){if(!open&&d[i]>th+hy){open=true;times.push(t[i]);cur=d[i]}else if(open){cur=Math.max(cur,d[i]);if(d[i]<th-hy){open=false;amps.push(cur)}}}
+ if(open&&cur)amps.push(cur);const n=times.length,dur=(t[t.length-1]-t[0])/1000;if(n<3)return{n,rate:n/dur,dec:0,cv:0};
+ const iv=times.slice(1).map((x,i)=>x-times[i]),k=Math.max(1,Math.floor(amps.length/3)),a0=mean(amps.slice(0,k)),a1=mean(amps.slice(-k));
+ return{n,rate:n/dur,dec:a0?(a0-a1)/a0:0,cv:sd(iv)/mean(iv)}}
+function spiralFit(pts,cx,cy){if(pts.length<30)return null;let prev=null,acc=0;const P=pts.map(([x,y])=>{const a=Math.atan2(y-cy,x-cx);if(prev!==null){let d=a-prev;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;acc+=d}prev=a;return[Math.abs(acc),Math.hypot(x-cx,y-cy)]});
+ const n=P.length,sx=P.reduce((s,p)=>s+p[0],0),sy=P.reduce((s,p)=>s+p[1],0),sxx=P.reduce((s,p)=>s+p[0]*p[0],0),sxy=P.reduce((s,p)=>s+p[0]*p[1],0),b=(n*sxy-sx*sy)/(n*sxx-sx*sx||1),a=(sy-b*sx)/n;
+ const res=P.map(p=>p[1]-(a+b*p[0])),rmax=Math.max(...P.map(p=>p[1]))||1;
+ // wobble: residual minus its smoothed self, catches fast tremor rather than overall drift
+ const sm=res.map((_,i)=>mean(res.slice(Math.max(0,i-6),i+7))),wob=res.map((r,i)=>r-sm[i]);
+ return{turns:P[n-1][0]/(2*Math.PI),dev:sd(res)/rmax*100,wob:sd(wob)/rmax*100}}
+window.PDT={spectrum,tremor,taps,spiralFit};
+
+const R={R:{},L:{}};window.pdR=R;const f2=(x,d=1)=>Number.isFinite(x)?x.toFixed(d):'-';
+const pick=n=>document.querySelector(`input[name=${n}]:checked`).value;
+const dl=rows=>`<dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+const err=m=>`<p class="err">${m}</p>`;
+const ROWS=[['sp','ก้นหอย: ความเบี่ยงจากเส้น (%)',r=>f2(r.dev)],['sp','ก้นหอย: ความสั่นของเส้น (%)',r=>f2(r.wob,2)],['tp','เคาะนิ้ว: ครั้งต่อวินาที',r=>f2(r.rate)],['tp','เคาะนิ้ว: ระยะแคบลง (%)',r=>f2(r.dec*100,0)],['tp','เคาะนิ้ว: จังหวะไม่สม่ำเสมอ (CV)',r=>f2(r.cv,2)],['rest','สั่นขณะพัก: ความแรง (m/s²)',r=>f2(Math.hypot(...r.rms),3)],['rest','สั่นขณะพัก: ความถี่เด่น (Hz)',r=>f2(r.peak)],['post','สั่นขณะเหยียดแขน: ความแรง (m/s²)',r=>f2(Math.hypot(...r.rms),3)],['post','สั่นขณะเหยียดแขน: ความถี่เด่น (Hz)',r=>f2(r.peak)]];
+function cmp(){document.getElementById('cmp').innerHTML=ROWS.map(([k,l,fn])=>`<tr><td>${l}</td><td>${R.R[k]?fn(R.R[k]):'-'}</td><td>${R.L[k]?fn(R.L[k]):'-'}</td></tr>`).join('')}
+cmp();
+
+// ---- 1. spiral ----
+const sc=document.getElementById('spc'),sx=sc.getContext('2d');let pts=[],drawing=false;const C=300;
+const col=v=>{sc.style.color=`var(${v})`;return getComputedStyle(sc).color};
+function guide(){sx.clearRect(0,0,600,600);sx.strokeStyle=col('--line');sx.lineWidth=6;sx.setLineDash([4,10]);sx.beginPath();for(let a=0;a<=3*2*Math.PI;a+=.05){const r=10+a*14;sx.lineTo(C+r*Math.cos(a),C+r*Math.sin(a))}sx.stroke();sx.setLineDash([]);sx.fillStyle=col('--red');sx.beginPath();sx.arc(C,C,8,0,7);sx.fill()}
+guide();
+const pos=e=>{const b=sc.getBoundingClientRect();return[(e.clientX-b.left)*600/b.width,(e.clientY-b.top)*600/b.height]};
+sc.addEventListener('pointerdown',e=>{sc.setPointerCapture(e.pointerId);guide();pts=[pos(e)];drawing=true;document.getElementById('spout').innerHTML=''});
+sc.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e),q=pts[pts.length-1];pts.push(p);sx.strokeStyle=col('--ink');sx.lineWidth=4;sx.lineCap='round';sx.beginPath();sx.moveTo(...q);sx.lineTo(...p);sx.stroke()});
+sc.addEventListener('pointerup',()=>{if(!drawing)return;drawing=false;const r=spiralFit(pts,C,C),o=document.getElementById('spout');
+ if(!r||r.turns<1.5){o.innerHTML=err('เส้นสั้นเกินไป ลองวาดวนออกไปอย่างน้อย 2 รอบ');return}
+ R[pick('sph')].sp=r;cmp();o.innerHTML=dl([['จำนวนรอบ',f2(r.turns)],['ความเบี่ยงจากเส้นก้นหอยที่สมบูรณ์',f2(r.dev)+' %'],['ความสั่นของเส้น',f2(r.wob,2)+' %']])});
+document.getElementById('spclear').onclick=()=>{guide();pts=[];document.getElementById('spout').innerHTML=''};
+
+// ---- 2. finger tapping via MediaPipe hand landmarks ----
+let lm=null,stream=null;const vid=document.getElementById('vid'),ov=document.getElementById('ov'),ox=ov.getContext('2d'),ct=document.getElementById('camtxt');
+document.getElementById('tpgo').onclick=async()=>{const o=document.getElementById('tpout'),btn=document.getElementById('tpgo');o.innerHTML='';btn.disabled=true;
+ try{
+  if(!navigator.mediaDevices?.getUserMedia)throw new Error('cam');
+  ct.textContent='กำลังขอใช้กล้อง…';
+  stream=stream||await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480}});vid.srcObject=stream;await vid.play();
+  if(!lm){ct.textContent='กำลังโหลดตัวตรวจจับมือ (ครั้งแรกประมาณ 10 MB)…';
+   const V=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
+   const fs=await V.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+   lm=await V.HandLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task'},runningMode:'VIDEO',numHands:1})}
+  ov.width=vid.videoWidth;ov.height=vid.videoHeight;
+  const T=[],D=[];let start=0;
+  await new Promise(done=>{const loop=()=>{const now=performance.now(),res=lm.detectForVideo(vid,now),h=res.landmarks?.[0];ox.clearRect(0,0,ov.width,ov.height);
+   if(h){ox.fillStyle='#ff6b7f';for(const i of [0,4,5,8]){ox.beginPath();ox.arc(h[i].x*ov.width,h[i].y*ov.height,6,0,7);ox.fill()}
+    ox.strokeStyle='#7fc48b';ox.lineWidth=4;ox.beginPath();ox.moveTo(h[4].x*ov.width,h[4].y*ov.height);ox.lineTo(h[8].x*ov.width,h[8].y*ov.height);ox.stroke();
+    const d=Math.hypot(h[4].x-h[8].x,h[4].y-h[8].y)/(Math.hypot(h[0].x-h[5].x,h[0].y-h[5].y)||1);
+    if(!start)start=now;T.push(now);D.push(d)}
+   const left=start?10-(now-start)/1000:10;ct.textContent=start?`เคาะต่อไป… เหลือ ${Math.max(0,left).toFixed(0)} วินาที`:'ยกมือให้กล้องเห็นทั้งมือ';
+   if(start&&left<=0)done();else requestAnimationFrame(loop)};loop()});
+  const r=taps(T,D);ct.textContent='เสร็จแล้ว';
+  if(!r||r.n<3){o.innerHTML=err('ตรวจจับการเคาะได้น้อยเกินไป ลองให้แสงสว่างขึ้นและให้มือหันเข้าหากล้อง');return}
+  R[pick('tph')].tp=r;cmp();o.innerHTML=dl([['จำนวนครั้ง',r.n],['ครั้งต่อวินาที',f2(r.rate)],['ระยะนิ้วแคบลงจากช่วงแรกถึงช่วงท้าย',f2(r.dec*100,0)+' %'],['จังหวะไม่สม่ำเสมอ (CV)',f2(r.cv,2)]]);
+ }catch(e){ct.textContent='ใช้กล้องไม่ได้';o.innerHTML=err('เปิดกล้องหรือโหลดตัวตรวจจับมือไม่ได้ ถ้าเปิดหน้านี้ในหน้าตัวอย่างของ Claude กล้องจะถูกปิดไว้ ให้เปิดจากลิงก์เว็บไซต์ (https) แทน และกดอนุญาตให้ใช้กล้อง')}
+ finally{btn.disabled=false;btn.textContent='ทดสอบอีกครั้ง'}};
+
+// ---- 3. tremor via DeviceMotion ----
+const ac=document.getElementById('axc'),ax=ac.getContext('2d');
+function plot(t,a3){const W=ac.width=ac.clientWidth*devicePixelRatio,H=ac.height=ac.clientHeight*devicePixelRatio;ax.clearRect(0,0,W,H);if(t.length<2)return;
+ const cs=['#c4122f','#2f6b3a','#2e6f8e'],t0=t[0],t1=t[t.length-1],m=a3.map(mean),amp=Math.max(.05,...a3.map((a,k)=>Math.max(...a.map(v=>Math.abs(v-m[k])))));
+ a3.forEach((a,k)=>{const y0=H*(k+.5)/3;ax.strokeStyle=cs[k];ax.lineWidth=1.5*devicePixelRatio;ax.beginPath();a.forEach((v,i)=>ax.lineTo((t[i]-t0)/(t1-t0||1)*W,y0-(v-m[k])/amp*H/7));ax.stroke();ax.fillStyle=cs[k];ax.font=`${13*devicePixelRatio}px sans-serif`;ax.fillText('XYZ'[k],6,y0-H/9)})}
+document.getElementById('trgo').onclick=async()=>{const o=document.getElementById('trout'),btn=document.getElementById('trgo');o.innerHTML='';
+ if(!('DeviceMotionEvent' in window)){o.innerHTML=err('อุปกรณ์นี้ไม่มีเซนเซอร์การเคลื่อนไหว ให้เปิดหน้านี้บนมือถือ');return}
+ try{if(typeof DeviceMotionEvent.requestPermission==='function'&&await DeviceMotionEvent.requestPermission()!=='granted')throw 0}catch(e){o.innerHTML=err('ไม่ได้รับอนุญาตให้ใช้เซนเซอร์ (บน iPhone ต้องเปิดจากลิงก์ https และกดอนุญาต)');return}
+ btn.disabled=true;const T=[],X=[],Y=[],Z=[],mode=pick('trm'),hand=pick('trh');
+ const on=e=>{const a=e.acceleration?.x!=null?e.acceleration:e.accelerationIncludingGravity;if(a?.x==null)return;T.push(performance.now());X.push(a.x);Y.push(a.y);Z.push(a.z)};
+ window.addEventListener('devicemotion',on);const t0=performance.now();
+ await new Promise(done=>{const tick=()=>{const left=15-(performance.now()-t0)/1000;btn.textContent=`กำลังวัด… ${Math.max(0,left).toFixed(0)} วินาที`;plot(T.slice(-300),[X.slice(-300),Y.slice(-300),Z.slice(-300)]);left>0?requestAnimationFrame(tick):done()};tick()});
+ window.removeEventListener('devicemotion',on);btn.disabled=false;btn.textContent='วัดอีกครั้ง';
+ if(T.length<100){o.innerHTML=err('ไม่ได้รับข้อมูลจากเซนเซอร์ ให้เปิดหน้านี้บนมือถือผ่านลิงก์ https');return}
+ const r=tremor(T,X,Y,Z);plot(T,[X,Y,Z]);R[hand][mode]=r;cmp();
+ o.innerHTML=dl([['ความแรงแกน X / Y / Z (m/s²)',r.rms.map(v=>f2(v,3)).join(' / ')],['ความถี่เด่น',f2(r.peak)+' Hz'],['สัดส่วนพลังงานช่วง 3.5–7.5 Hz',f2(r.band*100,0)+' %'],['อัตราสุ่มตัวอย่าง',f2(r.fs,0)+' ครั้ง/วินาที']])+'<p class="h" style="margin-top:8px">อาการสั่นขณะพักของพาร์กินสันมักอยู่ราว 4–6 Hz ส่วนการสั่นตามธรรมชาติของมือมักเบามากและไม่มีความถี่เด่นชัด</p>'};
+}
+</script>
+<script>
+{
+// 3D progress scene: a spiral ribbon that grows with answers, tulip (Parkinson's symbol) at its centre, one shadow-casting key light.
+const fig=document.getElementById('fig'),cv=document.getElementById('gl');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js').then(T=>{
+ const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,50);cam.position.set(0,6.6,7.4);cam.lookAt(0,.5,0);
+ sc.add(new T.HemisphereLight(0xffffff,0x8aa392,1.1));
+ const key=new T.DirectionalLight(0xfff4e6,2.6);key.position.set(3.5,7,2.5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=3;
+ Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:20});sc.add(key);
+ const rim=new T.DirectionalLight(0xffd0d8,.8);rim.position.set(-4,3,-4);sc.add(rim);
+ const ground=new T.Mesh(new T.CircleGeometry(3.6,64),new T.ShadowMaterial({opacity:.22}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;sc.add(ground);
+ const g=new T.Group();sc.add(g);
+ // spiral path, rising slightly so it reads as 3D
+ const P=[];for(let a=0;a<=6*Math.PI;a+=.06){const rr=.2+a*.12;P.push(new T.Vector3(rr*Math.cos(a),.08+a*.015,rr*Math.sin(a)))}
+ const curve=new T.CatmullRomCurve3(P),seg=600,rad=10;
+ const mk=(c,o)=>{const m=new T.Mesh(new T.TubeGeometry(curve,seg,.06,rad,false),new T.MeshStandardMaterial({color:c,roughness:.45,metalness:.05,transparent:o<1,opacity:o}));g.add(m);return m};
+ const ghost=mk(0xc9d3cd,.35),tube=mk(0x2f6b3a,1);tube.castShadow=true;
+ const full=tube.geometry.index.count;tube.geometry.setDrawRange(0,0);
+ // tulip: lathe cup + stem
+ const cupPts=[];for(let i=0;i<=10;i++){const t=i/10;cupPts.push(new T.Vector2(.05+.26*Math.sin(t*Math.PI*.85),t*.5))}
+ const red=new T.MeshStandardMaterial({color:0xc4122f,roughness:.35,side:T.DoubleSide});
+ const tulip=new T.Group(),cup=new T.Mesh(new T.LatheGeometry(cupPts,40),red);cup.position.y=.75;cup.castShadow=true;
+ for(let k=0;k<3;k++){const pt=new T.Mesh(new T.SphereGeometry(.17,24,16),red);pt.scale.set(.75,1.5,.45);const a=k*2*Math.PI/3;pt.position.set(.16*Math.cos(a),1.13,.16*Math.sin(a));pt.rotation.y=-a;pt.castShadow=true;tulip.add(pt)}
+ const stem=new T.Mesh(new T.CylinderGeometry(.03,.035,.78,12),new T.MeshStandardMaterial({color:0x2f6b3a,roughness:.6}));stem.position.y=.39;stem.castShadow=true;
+ tulip.add(cup,stem);tulip.scale.setScalar(1.35);g.add(tulip);
+ let shown=0,target=window.pdP||0,vis=true,raf=0;
+ const size=()=>{const w=fig.clientWidth,h=fig.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+ const ro=new ResizeObserver(()=>{size();kick()});ro.observe(fig);
+ const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting;kick()});io.observe(fig);
+ function frame(t){raf=0;shown+= still?target-shown:(target-shown)*.08;if(Math.abs(target-shown)<.001)shown=target;
+  tube.geometry.setDrawRange(0,Math.floor(full*shown/ (rad*6))*rad*6);
+  if(!still){g.rotation.y=t*.00012;tulip.rotation.z=Math.sin(t*.0012)*.03}
+  r.render(sc,cam);if(vis&&(!still||shown!==target))raf=requestAnimationFrame(frame)}
+ function kick(){if(!raf&&vis)raf=requestAnimationFrame(frame)}
+ addEventListener('pdprogress',e=>{target=e.detail;kick()});
+ size();kick();fig.classList.add('gl');
+}).catch(()=>{/* keep the flat SVG spiral */});
+}
+</script>
+<script>
+{
+// Saved results: opt-in, this browser only (localStorage). PDF: html2canvas + jsPDF, loaded on first use.
+const KEY='pdhist',$=id=>document.getElementById(id);
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const store=h=>{try{localStorage.setItem(KEY,JSON.stringify(h));return true}catch(e){return false}};
+const pad=x=>String(x).padStart(2,'0');
+const stamp=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const LV={high:'ควรพบแพทย์',mid:'ควรสังเกตอาการ',low:'ไม่พบอาการเด่น'};
+const fx=(x,d=1)=>Number.isFinite(x)?x.toFixed(d):'-';
+function snapTests(){const R=window.pdR||{R:{},L:{}},o={};for(const h of['R','L']){const r=R[h],s={};
+ if(r.sp)Object.assign(s,{spDev:r.sp.dev,spWob:r.sp.wob});if(r.tp)Object.assign(s,{tpRate:r.tp.rate,tpDec:r.tp.dec,tpCv:r.tp.cv});
+ for(const k of['rest','post'])if(r[k])Object.assign(s,{[k+'Amp']:Math.hypot(...r[k].rms),[k+'Hz']:r[k].peak});o[h]=s}return o}
+const hasTests=t=>Object.keys(t.R).length+Object.keys(t.L).length>0;
+function msg(t,bad){document.querySelectorAll('.actmsg').forEach(p=>{p.textContent=t;p.style.color=bad?'var(--red)':''})}
+function save(){const q=window.pdCalc?.(),t=snapTests();
+ if(!(q&&q.done)&&!hasTests(t)){msg('ยังไม่มีผลให้บันทึก ให้ตอบคำถามหรือทำแบบทดสอบก่อน',1);return}
+ const h=load();h.unshift({t:stamp(new Date()),q:q&&q.done?{lv:q.lv,m:q.m,n:q.n,u:q.u,done:q.done}:null,tests:t});
+ if(!store(h.slice(0,50))){msg('บันทึกไม่ได้ เบราว์เซอร์นี้ปิดการเก็บข้อมูลไว้',1);return}
+ msg('บันทึกแล้ว');$('histd').open=true;render()}
+const pair=(t,k,d)=>`${fx(t.R[k],d)} / ${fx(t.L[k],d)}`;
+function rows(h){return h.map(r=>`<tr><td>${r.t}</td><td class="${r.q?'lv-'+r.q.lv:''}">${r.q?LV[r.q.lv]:'-'}</td><td>${r.q?r.q.m:'-'}${r.q?`<span class="hb" style="width:${r.q.m*6}px"></span>`:''}</td><td>${r.q?r.q.n:'-'}</td><td>${pair(r.tests,'tpRate')}</td><td>${pair(r.tests,'spWob',2)}</td><td>${pair(r.tests,'restHz')}</td></tr>`).join('')}
+const HEAD='<tr><th>วันที่</th><th>ผลแบบสำรวจ</th><th>ใช่ (การเคลื่อนไหว)</th><th>ใช่ (นอกการเคลื่อนไหว)</th><th>เคาะนิ้ว ขวา / ซ้าย</th><th>ก้นหอยสั่น ขวา / ซ้าย</th><th>สั่นขณะพัก ขวา / ซ้าย (Hz)</th></tr>';
+function render(){const h=load(),b=$('hbody');b.innerHTML=h.length?`<div class="scroll"><table class="htab"><thead>${HEAD}</thead><tbody>${rows(h)}</tbody></table></div>`:'<p class="h" style="margin-top:12px">ยังไม่มีผลที่บันทึกไว้</p>'}
+let armed=0;$('hclear').onclick=()=>{const b=$('hclear');
+ if(!armed){armed=setTimeout(()=>{armed=0;b.textContent='ลบข้อมูลที่บันทึกทั้งหมด'},4000);b.textContent='กดอีกครั้งเพื่อยืนยันการลบ';return}
+ clearTimeout(armed);armed=0;try{localStorage.removeItem(KEY)}catch(e){}b.textContent='ลบข้อมูลที่บันทึกทั้งหมด';msg('ลบข้อมูลแล้ว');render()};
+const js=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+async function pdf(btn){const q=window.pdCalc?.(),t=snapTests(),h=load(),d=new Date();
+ if(!(q&&q.done)&&!hasTests(t)&&!h.length){msg('ยังไม่มีผลให้บันทึก ให้ตอบคำถามหรือทำแบบทดสอบก่อน',1);return}
+ btn.disabled=true;msg('กำลังสร้าง PDF…');
+ const rep=document.createElement('div');rep.id='rep';
+ rep.style.cssText='position:absolute;left:-10000px;top:0;width:794px;padding:44px 48px;background:#fff;color:#16201b;font:15px/1.6 "IBM Plex Sans Thai",sans-serif;color-scheme:light';
+ const tr=(k,l,dd)=>`<tr><td>${l}</td><td style="text-align:right">${fx(t.R[k],dd)}</td><td style="text-align:right">${fx(t.L[k],dd)}</td></tr>`;
+ const TB='style="width:100%;border-collapse:collapse;margin:8px 0 18px"';
+ rep.innerHTML=`<style>#rep .htab th,#rep .htab td{white-space:normal;padding:6px 8px;vertical-align:top}</style><h1 style="font:700 26px/1.25 Anuphan,sans-serif;margin:0">รายงานผลแบบสำรวจอาการเบื้องต้น โรคพาร์กินสัน</h1>
+ <p style="margin:4px 0 14px;color:#4f5d56">${stamp(d)}</p>
+ <p style="background:#fff3e6;color:#7a3d00;padding:10px 14px;border-radius:8px;margin:0 0 18px">แบบสำรวจนี้ไม่ใช่การวินิจฉัยโรค และไม่สามารถบอกได้ว่าคุณเป็นหรือไม่เป็นโรคพาร์กินสัน การวินิจฉัยต้องทำโดยแพทย์ผู้เชี่ยวชาญด้านระบบประสาทเท่านั้น</p>
+ ${q&&q.done?`<h2 style="font:600 19px Anuphan,sans-serif;margin:0 0 4px">ผลสรุปของคุณ</h2><p style="margin:0 0 6px"><b class="lv-${q.lv}">${q.title}</b></p>
+ <p style="margin:0 0 6px">ตอบแล้ว ${q.done} จาก 19 ข้อ</p><p style="margin:0 0 6px">${q.m} / 11 อาการด้านการเคลื่อนไหวที่ตอบ “ใช่”</p><p style="margin:0 0 6px">${q.n} / 8 อาการนอกระบบการเคลื่อนไหวที่ตอบ “ใช่”</p>
+ ${q.yes.length?`<ul style="margin:4px 0 18px;padding-left:1.2em">${q.yes.map(y=>`<li>${y.i}. ${y.t}</li>`).join('')}</ul>`:''}`:''}
+ ${hasTests(t)?`<h2 style="font:600 19px Anuphan,sans-serif;margin:0">ผลเปรียบเทียบซ้าย/ขวา</h2><table class="htab" ${TB}><thead><tr><th>การทดสอบ</th><th style="text-align:right">มือขวา</th><th style="text-align:right">มือซ้าย</th></tr></thead><tbody>
+ ${tr('spDev','ก้นหอย: ความเบี่ยงจากเส้น (%)')}${tr('spWob','ก้นหอย: ความสั่นของเส้น (%)',2)}${tr('tpRate','เคาะนิ้ว: ครั้งต่อวินาที')}${tr('tpCv','เคาะนิ้ว: จังหวะไม่สม่ำเสมอ (CV)',2)}${tr('restAmp','สั่นขณะพัก: ความแรง (m/s²)',3)}${tr('restHz','สั่นขณะพัก: ความถี่เด่น (Hz)')}${tr('postAmp','สั่นขณะเหยียดแขน: ความแรง (m/s²)',3)}${tr('postHz','สั่นขณะเหยียดแขน: ความถี่เด่น (Hz)')}</tbody></table>`:''}
+ ${h.length?`<h2 style="font:600 19px Anuphan,sans-serif;margin:0">ผลที่บันทึกไว้ในเครื่องนี้</h2><table class="htab" ${TB} style="font-size:13px"><thead>${HEAD}</thead><tbody>${rows(h.slice(0,12))}</tbody></table>`:''}
+ <p style="color:#4f5d56;font-size:13px;margin-top:10px">ผลนี้คำนวณในเครื่องของคุณเท่านั้น และจะไม่ถูกเก็บไว้ เว้นแต่คุณกดบันทึก ไม่ใช่การวินิจฉัยทางการแพทย์</p>`;
+ rep.querySelectorAll('.hb').forEach(x=>x.style.background='#c4122f');
+ document.body.appendChild(rep);
+ try{await js('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');await js('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+  await new Promise(r=>setTimeout(r,60));await document.fonts?.ready;
+  const cv=await html2canvas(rep,{scale:2,backgroundColor:'#ffffff',windowWidth:900});
+  const doc=new jspdf.jsPDF({unit:'mm',format:'a4'}),pw=210,ph=297,pxPerMm=cv.width/pw,sliceH=Math.floor(ph*pxPerMm);
+  for(let y=0,i=0;y<cv.height;y+=sliceH,i++){const c=document.createElement('canvas');c.width=cv.width;c.height=Math.min(sliceH,cv.height-y);c.getContext('2d').drawImage(cv,0,-y);if(i)doc.addPage();doc.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,pw,c.height/pxPerMm)}
+  const blob=doc.output('blob'),name=`parkinson-check-${stamp(d).slice(0,10)}.pdf`;
+  const dl=await window.claude?.use?.('downloads');
+  if(dl){await dl.save({filename:name,data:blob})}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
+  msg('สร้าง PDF แล้ว');window.pdLastPdf=blob.size;
+ }catch(e){msg(e&&e.code==='declined'?'ยกเลิกการดาวน์โหลดแล้ว':'สร้าง PDF ไม่ได้ (ต้องต่ออินเทอร์เน็ตในครั้งแรก) ลองใช้เมนูพิมพ์ของเบราว์เซอร์แล้วเลือกบันทึกเป็น PDF',1)}
+ finally{rep.remove();btn.disabled=false}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;b.dataset.act==='save'?save():pdf(b)});
+render();if(load().length)$('histd').open=true;
+// in-page links (#tests, #hist) open the folded section they point to
+const openTo=id=>{const t=id&&document.getElementById(id);const d=t&&(t.matches('details')?t:t.querySelector('details.fold'));if(d)d.open=true};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute('href').slice(1))});
+openTo(location.hash.slice(1));
+// PWA: only where the page is served with its manifest (the GitHub Pages build), never inside the Claude preview
+if(document.querySelector('link[rel=manifest]')&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let ip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('installBtn').hidden=false});
+$('installBtn').onclick=async()=>{if(!ip)return;ip.prompt();await ip.userChoice.catch(()=>{});ip=null;$('installBtn').hidden=true};
+}
+</script>
+<script>
+{
+// Thai is the source text; English is applied to rendered text nodes (incl. ones scripts add later).
+const EN={
+'ก่อนหน้า':'Back','ถัดไป':'Next','ดูทุกข้อในหน้าเดียว':'Show all questions on one page','ตอบทีละข้อ':'One question at a time',
+'ผลนี้คำนวณในเครื่องของคุณเท่านั้น และจะไม่ถูกเก็บไว้ เว้นแต่คุณกดบันทึก ไม่ใช่การวินิจฉัยทางการแพทย์':'This result is calculated only on your device and is not kept unless you tap Save. It is not a medical diagnosis.',
+'บันทึกผลนี้ไว้ในเครื่อง':'Save this result on this device',
+'ดาวน์โหลด PDF ให้แพทย์ดู':'Download PDF for your doctor',
+'ผลที่บันทึกไว้ในเครื่องนี้':'Results saved on this device',
+'กดบันทึกหลังทำแบบสำรวจหรือแบบทดสอบ เพื่อดูแนวโน้มเมื่อทำซ้ำในวันอื่น ข้อมูลเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น ไม่มีการส่งออกไป':'Tap Save after the survey or tests to see trends when you repeat them on other days. Data stays in this browser on this device and is never sent anywhere.',
+'บันทึกผลวันนี้':"Save today's results",
+'ลบข้อมูลที่บันทึกทั้งหมด':'Delete all saved data',
+'กดอีกครั้งเพื่อยืนยันการลบ':'Tap again to confirm delete',
+'ยังไม่มีผลให้บันทึก ให้ตอบคำถามหรือทำแบบทดสอบก่อน':'Nothing to save yet. Answer the questions or do a test first.',
+'บันทึกไม่ได้ เบราว์เซอร์นี้ปิดการเก็บข้อมูลไว้':'Could not save: this browser blocks storage.',
+'บันทึกแล้ว':'Saved','ลบข้อมูลแล้ว':'Data deleted',
+'ควรพบแพทย์':'See a doctor','ควรสังเกตอาการ':'Keep watching','ไม่พบอาการเด่น':'Nothing notable',
+'วันที่':'Date','ผลแบบสำรวจ':'Survey result','ใช่ (การเคลื่อนไหว)':'Yes (movement)','ใช่ (นอกการเคลื่อนไหว)':'Yes (non-movement)',
+'เคาะนิ้ว ขวา / ซ้าย':'Taps/s R / L','ก้นหอยสั่น ขวา / ซ้าย':'Spiral shake R / L','สั่นขณะพัก ขวา / ซ้าย (Hz)':'Rest tremor R / L (Hz)',
+'ยังไม่มีผลที่บันทึกไว้':'No saved results yet',
+'กำลังสร้าง PDF…':'Creating PDF…','สร้าง PDF แล้ว':'PDF created','ยกเลิกการดาวน์โหลดแล้ว':'Download cancelled',
+'สร้าง PDF ไม่ได้ (ต้องต่ออินเทอร์เน็ตในครั้งแรก) ลองใช้เมนูพิมพ์ของเบราว์เซอร์แล้วเลือกบันทึกเป็น PDF':"Couldn't create the PDF (the first time needs internet). Try your browser's Print menu and choose Save as PDF.",
+'รายงานผลแบบสำรวจอาการเบื้องต้น โรคพาร์กินสัน':"Parkinson's early symptom survey report",
+'ติดตั้งเป็นแอป':'Install app',
+
+'สำรวจอาการพาร์กินสัน':"Parkinson's symptom check",
+'แบบสำรวจอาการเบื้องต้น':"Parkinson's disease",
+'โรคพาร์กินสัน':'early symptom check',
+'ตอบคำถาม 19 ข้อเกี่ยวกับอาการที่สังเกตได้ในช่วงหลายเดือนที่ผ่านมา ใช้เวลาประมาณ 5 นาที คำตอบอยู่ในเครื่องของคุณเท่านั้น ไม่มีการส่งข้อมูลไปที่ใด และจะบันทึกไว้ในเครื่องเฉพาะเมื่อคุณกดบันทึก':'Answer 19 questions about symptoms you have noticed over the past few months. It takes about 5 minutes. Your answers stay on your device, are never sent anywhere, and are saved on this device only if you tap Save.',
+'โปรดทราบ':'Please note',
+'แบบสำรวจนี้ไม่ใช่การวินิจฉัยโรค และไม่สามารถบอกได้ว่าคุณเป็นหรือไม่เป็นโรคพาร์กินสัน การวินิจฉัยต้องทำโดยแพทย์ผู้เชี่ยวชาญด้านระบบประสาทเท่านั้น':"This survey is not a diagnosis and cannot tell whether you have Parkinson's disease. Only a doctor specialising in the nervous system can make a diagnosis.",
+'วิธีใช้งาน':'How to use',
+'ตอบคำถาม 19 ข้อ':'Answer 19 questions',
+'เลือก ใช่ ไม่ใช่ หรือไม่แน่ใจ ตามอาการในช่วงหลายเดือนที่ผ่านมา ถ้าไม่แน่ใจลองถามคนใกล้ชิด':'Pick Yes, No or Not sure for the past few months. If unsure, ask someone close to you.',
+'กดปุ่ม “ดูผลสรุป”':'Tap “See summary”',
+'ปุ่มสีแดงอยู่ด้านขวาบนคอมพิวเตอร์ หรือด้านล่างจอบนมือถือ':'The red button is on the right on a computer, or at the bottom of the screen on a phone.',
+'ลองแบบทดสอบการเคลื่อนไหว':'Try the movement tests',
+'ไม่บังคับ ทำทั้งมือขวาและมือซ้ายแล้วดูตารางเปรียบเทียบ':'Optional. Do both right and left hands, then compare them in the table.',
+'ไปที่แบบทดสอบ':'Go to tests',
+'ล้างคำตอบทั้งหมด':'Clear all answers',
+'ดูผลสรุป':'See summary',
+'แบบทดสอบการเคลื่อนไหว (ทดลอง)':'Movement tests (experimental)',
+'วัดการเคลื่อนไหวด้วยหน้าจอสัมผัส กล้อง และเซนเซอร์ของมือถือ ทุกอย่างประมวลผลในเครื่องของคุณ ไม่มีการบันทึกภาพหรือส่งข้อมูลออกไป ตัวเลขที่ได้ใช้ดูแนวโน้มและเปรียบเทียบมือซ้ายกับขวาเท่านั้น ยังไม่มีเกณฑ์ปกติที่ยืนยันแล้ว':'Measure movement with the touchscreen, camera and phone sensors. Everything is processed on your device; no images are saved and no data is sent. Use the numbers only to see trends and compare left with right. There are no validated normal ranges yet.',
+'1. วาดเส้นก้นหอย':'1. Draw a spiral',
+'ใช้นิ้วหรือปากกาลากตามเส้นจาง ๆ จากจุดกลางออกไปด้านนอกโดยไม่ยกนิ้ว ทำมือขวาแล้วทำมือซ้าย':'Trace the faint line with a finger or stylus from the centre outward without lifting. Do the right hand, then the left.',
+'มือขวา':'Right hand','มือซ้าย':'Left hand',
+'พื้นที่วาดเส้นก้นหอย':'Spiral drawing area',
+'วาดใหม่':'Draw again',
+'2. เคาะนิ้วหน้ากล้อง':'2. Finger tapping on camera',
+'ยกมือให้กล้องเห็นทั้งมือ แตะปลายนิ้วโป้งกับนิ้วชี้ให้เร็วและกว้างที่สุดต่อเนื่อง 10 วินาที (คล้ายท่าทดสอบ finger tapping ที่แพทย์ใช้)':'Hold your whole hand in view. Tap thumb and index fingertips together as fast and wide as you can for 10 seconds (like the finger-tapping test doctors use).',
+'กล้องยังไม่เปิด':'Camera is off',
+'เปิดกล้องและเริ่ม':'Turn on camera and start',
+'3. วัดอาการสั่นด้วยมือถือ':'3. Measure tremor with your phone',
+'ถือมือถือไว้ในมือข้างที่ต้องการทดสอบ นิ่ง ๆ 15 วินาที เซนเซอร์จะวัดการสั่นทั้ง 3 แกน (X Y Z)':'Hold the phone still in the hand you are testing for 15 seconds. The sensors measure shaking on all 3 axes (X Y Z).',
+'วางมือบนตัก':'Hand resting on lap','เหยียดแขนตรง':'Arm stretched out',
+'กราฟการสั่น 3 แกน':'3-axis tremor chart',
+'เริ่มวัด 15 วินาที':'Start 15-second measurement',
+'ผลเปรียบเทียบซ้าย/ขวา':'Left/right comparison',
+'การทดสอบ':'Test',
+'อาการของโรคพาร์กินสันมักเริ่มที่ร่างกายซีกเดียว ความต่างระหว่างสองข้างจึงน่าสนใจกว่าตัวเลขของข้างใดข้างหนึ่ง ทั้งนี้ผลขึ้นกับอุปกรณ์ แสง และวิธีทำมาก หากผลต่างกันชัดเจนหรือรู้สึกผิดปกติ ควรปรึกษาแพทย์':"Parkinson's often starts on one side of the body, so a difference between sides matters more than either number alone. Results depend a lot on the device, lighting and technique. If the sides differ clearly or something feels wrong, see a doctor.",
+'ที่มาของคำถามและแบบทดสอบ':'Sources for the questions and tests',
+'ข้อคำถามแปลและเรียบเรียงเป็นภาษาไทยจากแบบคัดกรองที่ตีพิมพ์ในวารสารวิชาการ ฉบับแปลนี้ยังไม่ผ่านการศึกษาความแม่นยำในคนไทย และเกณฑ์สรุปผลเป็นเกณฑ์อย่างง่ายที่ใช้แนะนำว่าควรไปพบแพทย์หรือไม่เท่านั้น':'The questions are adapted from screening questionnaires published in medical journals. This wording has not been validated, and the summary uses a simple rule only to suggest whether to see a doctor.',
+'(แบบคัดกรอง 9 ข้อที่พัฒนาจากแบบสอบถามของ Tanner และคณะ: ข้อ 1–9)':"(9-item screening questionnaire based on Tanner et al.: items 1–9)",
+'(อาการหลัก: เคลื่อนไหวช้า แข็งเกร็ง สั่นขณะพัก: ข้อ 10–11)':'(core signs: slowness, rigidity, rest tremor: items 10–11)',
+'(อาการนอกระบบการเคลื่อนไหว: ข้อ 12–19)':'(non-motor symptoms: items 12–19)',
+'(ข้อ 14)':'(item 14)',
+'(การจัดน้ำหนักอาการนำ เช่น RBD, การดมกลิ่นลดลง, ท้องผูก)':'(weight of early markers such as RBD, loss of smell, constipation)',
+'(ท่าเคาะนิ้ว ข้อ 3.4: ดูความเร็ว ระยะ และการแคบลงเรื่อย ๆ)':'(finger tapping, item 3.4: speed, amplitude and progressive decrement)',
+'(การวาดก้นหอย)':'(spiral drawing)',
+'(ช่วงความถี่ของอาการสั่น)':'(tremor frequency ranges)',
+'อาการด้านการเคลื่อนไหว':'Movement symptoms',
+'สังเกตจากตัวเอง หรือคนใกล้ชิดเคยทักว่า…':'Noticed by you, or someone close to you has said…',
+'ลุกขึ้นจากเก้าอี้ได้ยากกว่าเดิม':'Getting up from a chair is harder than before',
+'เช่น ต้องใช้มือดันหรือต้องพยายามหลายครั้ง':'e.g. you need to push with your hands or try several times',
+'ลายมือเล็กลงหรือเบียดกันกว่าเดิม':'Handwriting has become smaller or more cramped',
+'ตัวหนังสืออาจเล็กลงเรื่อย ๆ เมื่อเขียนไปจนจบบรรทัด':'Letters may shrink as you write across the line',
+'มีคนบอกว่าเสียงพูดเบาลงหรือฟังไม่ค่อยชัด':'People say your voice is softer or harder to hear',
+'การทรงตัวไม่ค่อยดี เซหรือล้มง่ายขึ้น':'Your balance is poor, or you stumble or fall more easily',
+'เท้าเหมือนติดพื้นชั่วขณะ':'Your feet suddenly feel stuck to the floor',
+'มักเกิดตอนเริ่มออกเดิน กลับตัว หรือเดินผ่านประตู':'Often when starting to walk, turning, or going through a doorway',
+'สีหน้าดูเรียบเฉย แสดงอารมณ์น้อยลง':'Your face looks less expressive',
+'คนรอบข้างอาจทักว่าดูไม่ยิ้มหรือดูเหม่อ':'Others may say you look unsmiling or blank',
+'มือ แขน หรือขาสั่นขณะอยู่เฉย ๆ':'Hand, arm or leg shakes while at rest',
+'เช่น มือสั่นตอนวางบนตักแล้วหยุดสั่นเมื่อหยิบของ':'e.g. the hand shakes on your lap and stops when you reach for something',
+'ติดกระดุมหรือทำงานที่ใช้นิ้วละเอียดได้ยากขึ้น':'Buttons or other fine finger tasks are harder',
+'เดินก้าวสั้นลง ลากเท้า หรือแกว่งแขนน้อยลงข้างหนึ่ง':'Shorter steps, shuffling, or one arm swings less',
+'เคลื่อนไหวช้าลงจนทำกิจวัตรประจำวันใช้เวลานานขึ้น':'Moving more slowly so daily tasks take longer',
+'เช่น แต่งตัว อาบน้ำ กินข้าว':'e.g. dressing, bathing, eating',
+'รู้สึกแขน ขา หรือคอแข็งเกร็ง ฝืด ๆ':'Arms, legs or neck feel stiff',
+'อาการนอกระบบการเคลื่อนไหว':'Non-movement symptoms',
+'อาการเหล่านี้อาจเกิดก่อนอาการด้านการเคลื่อนไหวได้หลายปี แต่ก็พบได้บ่อยจากสาเหตุอื่น':'These can appear years before movement symptoms, but are also common for other reasons.',
+'จมูกได้กลิ่นน้อยลงหรือแยกกลิ่นไม่ค่อยได้':'Reduced sense of smell, or trouble telling smells apart',
+'โดยไม่ได้เป็นหวัดหรือภูมิแพ้คัดจมูก':'Not due to a cold or allergy',
+'ท้องผูก ขับถ่ายน้อยกว่า 3 ครั้งต่อสัปดาห์ หรือต้องเบ่งมาก':'Constipation: fewer than 3 bowel movements a week, or heavy straining',
+'เคยมีคนบอก หรือคุณสงสัยเองว่า ขยับตัวตามความฝันขณะหลับ':'Someone has told you, or you suspect, that you act out your dreams while asleep',
+'เช่น ต่อย เตะ โบกแขน หรือตะโกนออกมาขณะฝัน':'e.g. punching, kicking, flailing or shouting while dreaming',
+'ง่วงนอนกลางวันมากผิดปกติ หรือเผลอหลับโดยไม่ตั้งใจ':'Unusual daytime sleepiness, or falling asleep unintentionally',
+'หน้ามืดหรือเวียนศีรษะเมื่อลุกขึ้นยืน':'Light-headed or dizzy when standing up',
+'รู้สึกเศร้า หมดความสนใจ หรือวิตกกังวลมากกว่าเดิม':'Feeling sad, losing interest, or more anxious than before',
+'ปวดปัสสาวะแบบต้องรีบเข้าห้องน้ำ หรือตื่นมาปัสสาวะกลางคืนบ่อย':'Urgent need to urinate, or often waking at night to urinate',
+'น้ำลายไหลออกมาที่มุมปากในตอนกลางวัน':'Drooling from the corner of the mouth during the day',
+'ใช่':'Yes','ไม่ใช่':'No','ไม่แน่ใจ':'Not sure',
+'ข้อที่ยังไม่ตอบจะนับเป็น “ไม่ใช่”':'Unanswered questions count as “No”',
+'ครบทุกข้อแล้ว':'All questions answered',
+'ควรไปพบแพทย์เพื่อตรวจเพิ่มเติม':'Consider seeing a doctor for a check-up',
+'คุณมีอาการบางอย่างที่แพทย์มักอยากตรวจดูให้ละเอียด แนะนำให้นัดพบแพทย์อายุรกรรมประสาท (ประสาทวิทยา) และนำผลสรุปนี้ไปให้แพทย์ดู อาการเหล่านี้เกิดจากสาเหตุอื่นได้มาก และหลายสาเหตุรักษาได้':'You have some symptoms a doctor would usually want to look at more closely. Consider booking a neurologist and showing them this summary. These symptoms have many other causes, and many are treatable.',
+'ควรสังเกตอาการต่อไป':'Keep an eye on your symptoms',
+'พบอาการบางข้อ ซึ่งพบได้บ่อยในคนทั่วไปและเกิดได้จากหลายสาเหตุ แนะนำให้จดบันทึกอาการ ถ้าเป็นมากขึ้นหรือมีอาการใหม่ ให้ปรึกษาแพทย์ และอาจเล่าให้แพทย์ฟังในการตรวจสุขภาพครั้งถัดไป':'You reported a few symptoms that are common and have many causes. Keep a note of them. If they get worse or new ones appear, see a doctor, and mention them at your next check-up.',
+'ไม่พบอาการเด่นจากแบบสำรวจนี้':'No notable symptoms in this survey',
+'จากคำตอบไม่พบอาการที่น่ากังวลเป็นพิเศษ หากคุณหรือคนใกล้ชิดยังกังวลอยู่ หรือมีอาการเปลี่ยนแปลงในอนาคต สามารถปรึกษาแพทย์ได้เสมอ':'Your answers show nothing of particular concern. If you or someone close to you is still worried, or things change later, you can always see a doctor.',
+'ไม่มี':'None',
+'ผลสรุปของคุณ':'Your summary',
+'อาการด้านการเคลื่อนไหวที่ตอบ “ใช่”':'movement symptoms answered “Yes”',
+'อาการนอกระบบการเคลื่อนไหวที่ตอบ “ใช่”':'non-movement symptoms answered “Yes”',
+'ข้อที่ “ไม่แน่ใจ” ลองถามคนใกล้ชิด':'“Not sure” answers: ask someone close to you',
+'ด้านการเคลื่อนไหว':'Movement','นอกระบบการเคลื่อนไหว':'Non-movement',
+'สิ่งที่ควรทำต่อ':'What to do next',
+'จดอาการไว้':'Write your symptoms down',
+'เริ่มเป็นเมื่อไร เป็นข้างเดียวหรือสองข้าง เป็นมากขึ้นหรือไม่ ใช้ยาอะไรอยู่บ้าง ข้อมูลนี้ช่วยแพทย์ได้มาก':'When they started, one side or both, whether they are getting worse, and what medicines you take. This helps the doctor a lot.',
+'พบแพทย์ประสาทวิทยา':'See a neurologist',
+'เริ่มได้ที่แผนกอายุรกรรมของโรงพยาบาลใกล้บ้าน แพทย์จะส่งต่อไปยังแพทย์ประสาทวิทยาหากจำเป็น':'You can start with internal medicine at a nearby hospital; they will refer you to a neurologist if needed.',
+'พาคนใกล้ชิดไปด้วย':'Bring someone close to you',
+'คนในครอบครัวมักเห็นอาการที่เราไม่ทันสังเกต เช่น ท่าเดิน สีหน้า หรือพฤติกรรมขณะหลับ':'Family often notice things we miss, such as walking, facial expression, or behaviour during sleep.',
+'ถ้ามีอาการเฉียบพลัน':'If symptoms come on suddenly',
+'เช่น แขนขาอ่อนแรงครึ่งซีก ปากเบี้ยว พูดไม่ชัดทันที อาจเป็นโรคหลอดเลือดสมอง ให้โทร':'such as weakness on one side, a drooping mouth or sudden slurred speech, it may be a stroke. In Thailand call',
+'ทันที':'immediately (or your local emergency number).',
+'ผลนี้คำนวณในเครื่องของคุณเท่านั้น และจะไม่ถูกเก็บไว้ เว้นแต่คุณกดบันทึก ไม่ใช่การวินิจฉัยทางการแพทย์':'This result is calculated only on your device and is not kept unless you tap Save. It is not a medical diagnosis.',
+'กลับไปแก้คำตอบ':'Go back and edit answers',
+'ก้นหอย: ความเบี่ยงจากเส้น (%)':'Spiral: deviation from line (%)',
+'ก้นหอย: ความสั่นของเส้น (%)':'Spiral: line shakiness (%)',
+'เคาะนิ้ว: ครั้งต่อวินาที':'Tapping: taps per second',
+'เคาะนิ้ว: ระยะแคบลง (%)':'Tapping: amplitude decrement (%)',
+'เคาะนิ้ว: จังหวะไม่สม่ำเสมอ (CV)':'Tapping: rhythm irregularity (CV)',
+'สั่นขณะพัก: ความแรง (m/s²)':'Rest tremor: strength (m/s²)',
+'สั่นขณะพัก: ความถี่เด่น (Hz)':'Rest tremor: main frequency (Hz)',
+'สั่นขณะเหยียดแขน: ความแรง (m/s²)':'Outstretched tremor: strength (m/s²)',
+'สั่นขณะเหยียดแขน: ความถี่เด่น (Hz)':'Outstretched tremor: main frequency (Hz)',
+'เส้นสั้นเกินไป ลองวาดวนออกไปอย่างน้อย 2 รอบ':'The line is too short. Try drawing at least 2 turns.',
+'จำนวนรอบ':'Turns',
+'ความเบี่ยงจากเส้นก้นหอยที่สมบูรณ์':'Deviation from a perfect spiral',
+'ความสั่นของเส้น':'Line shakiness',
+'กำลังขอใช้กล้อง…':'Requesting camera…',
+'กำลังโหลดตัวตรวจจับมือ (ครั้งแรกประมาณ 10 MB)…':'Loading hand detector (about 10 MB the first time)…',
+'ยกมือให้กล้องเห็นทั้งมือ':'Show your whole hand to the camera',
+'เสร็จแล้ว':'Done',
+'ตรวจจับการเคาะได้น้อยเกินไป ลองให้แสงสว่างขึ้นและให้มือหันเข้าหากล้อง':'Too few taps detected. Try brighter light and face your hand toward the camera.',
+'จำนวนครั้ง':'Taps','ครั้งต่อวินาที':'Taps per second',
+'ระยะนิ้วแคบลงจากช่วงแรกถึงช่วงท้าย':'Amplitude decrease, first to last third',
+'จังหวะไม่สม่ำเสมอ (CV)':'Rhythm irregularity (CV)',
+'ใช้กล้องไม่ได้':'Camera unavailable',
+'เปิดกล้องหรือโหลดตัวตรวจจับมือไม่ได้ ถ้าเปิดหน้านี้ในหน้าตัวอย่างของ Claude กล้องจะถูกปิดไว้ ให้เปิดจากลิงก์เว็บไซต์ (https) แทน และกดอนุญาตให้ใช้กล้อง':'Could not open the camera or load the hand detector. The camera is blocked in the Claude preview; open the website (https) link instead and allow camera access.',
+'ทดสอบอีกครั้ง':'Test again',
+'อุปกรณ์นี้ไม่มีเซนเซอร์การเคลื่อนไหว ให้เปิดหน้านี้บนมือถือ':'This device has no motion sensor. Open this page on a phone.',
+'ไม่ได้รับอนุญาตให้ใช้เซนเซอร์ (บน iPhone ต้องเปิดจากลิงก์ https และกดอนุญาต)':'Sensor permission not granted (on iPhone, open the https link and tap Allow).',
+'วัดอีกครั้ง':'Measure again',
+'ไม่ได้รับข้อมูลจากเซนเซอร์ ให้เปิดหน้านี้บนมือถือผ่านลิงก์ https':'No sensor data received. Open this page on a phone via the https link.',
+'ความแรงแกน X / Y / Z (m/s²)':'Strength X / Y / Z (m/s²)',
+'ความถี่เด่น':'Main frequency',
+'สัดส่วนพลังงานช่วง 3.5–7.5 Hz':'Share of energy in 3.5–7.5 Hz',
+'อัตราสุ่มตัวอย่าง':'Sample rate',
+'อาการสั่นขณะพักของพาร์กินสันมักอยู่ราว 4–6 Hz ส่วนการสั่นตามธรรมชาติของมือมักเบามากและไม่มีความถี่เด่นชัด':"Parkinson's rest tremor is usually around 4–6 Hz. Normal hand tremor is very small with no clear main frequency.",
+};
+const RX=[[/^ข้อ (\d+) \/ (\d+)$/,'Question $1 of $2'],[/^(\d+) \/ (\d+) (.+)$/,(m,a,b,t)=>a+' / '+b+' '+(EN[t]||t)],[/^ตอบแล้ว (\d+) จาก (\d+) ข้อ$/,'$1 of $2 answered'],[/^เคาะต่อไป… เหลือ (\d+) วินาที$/,'Keep tapping… $1 s left'],[/^กำลังวัด… (\d+) วินาที$/,'Measuring… $1 s'],[/^(\d+(?:\.\d+)?) ครั้ง\/วินาที$/,'$1 per second'],[/^(\d+)\. (.+)$/,(m,n,t)=>n+'. '+(EN[t]||t)]];
+const KEYS=Object.keys(EN).sort((a,b)=>b.length-a.length),TH=/[฀-๿]/;
+function tr(s){const k=s.trim();if(!TH.test(k))return s;if(EN[k])return s.replace(k,EN[k]);for(const[r,v]of RX)if(r.test(k))return s.replace(k,k.replace(r,v));let o=s;for(const x of KEYS)if(o.includes(x))o=o.split(x).join(EN[x]);return o}
+const orig=new WeakMap(),oattr=new WeakMap(),ATTR=['aria-label','title'];let lang='th';
+const skip=n=>n.parentElement?.closest('script,style,[translate=no]');
+function walk(root){if(root.nodeType===3){if(!skip(root)&&TH.test(root.data)){orig.set(root,root.data);root.data=tr(root.data)}return}
+ if(root.nodeType!==1||root.closest('script,style,[translate=no]'))return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n=root;
+ do{if(n.nodeType===3){if(!orig.has(n)&&TH.test(n.data)&&!skip(n)){orig.set(n,n.data);n.data=tr(n.data)}}else{for(const a of ATTR){const v=n.getAttribute?.(a);if(v&&TH.test(v)){const m=oattr.get(n)||{};m[a]=v;oattr.set(n,m);n.setAttribute(a,tr(v))}}}}while(n=w.nextNode())}
+function restore(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3&&orig.has(n)){n.data=orig.get(n);orig.delete(n)}else if(oattr.has(n)){for(const[a,v]of Object.entries(oattr.get(n)))n.setAttribute(a,v);oattr.delete(n)}}}
+const mo=new MutationObserver(ms=>{if(lang!=='en')return;for(const m of ms)m.addedNodes.forEach(walk)});
+const tt=document.title;
+function set(l){lang=l;document.documentElement.lang=l;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ if(l==='en'){walk(document.body);document.title=tr(tt);mo.observe(document.body,{childList:true,subtree:true})}else{mo.disconnect();restore();document.title=tt}
+ try{localStorage.setItem('pdlang',l)}catch(e){}}
+window.pdSetLang=set;
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>set(b.dataset.l));
+let saved=null;try{saved=localStorage.getItem('pdlang')}catch(e){}
+set(saved||((navigator.language||'th').startsWith('th')?'th':'en'));
+}
+</script>
+
+</body></html>
