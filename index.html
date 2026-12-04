@@ -134,6 +134,8 @@ form.step .stepnav .btn{margin:0;min-height:52px}#pos{font:600 16px Anuphan,sans
 .formfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}.formfoot .btn{width:auto;margin:0;padding:10px 18px}
 .linkbtn{background:none;border:0;padding:10px 0;min-height:44px;font:600 16px "IBM Plex Sans Thai",sans-serif;color:var(--leaf);text-decoration:underline;cursor:pointer}
 @keyframes qin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.stepbar{display:none;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:2px 0 10px}.stepbar i{display:block;height:100%;width:0;background:var(--leaf);border-radius:3px;transition:width .3s ease}
+form.step .stepbar{display:block}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -153,6 +155,7 @@ form.step .stepnav .btn{margin:0;min-height:52px}#pos{font:600 16px Anuphan,sans
 
 <main class="band" style="padding-top:0"><div class="wrap grid">
   <form id="f" novalidate>
+    <div class="stepbar" aria-hidden="true"><i id="stepfill"></i></div>
     <div id="qs"></div>
     <div class="stepnav"><button type="button" class="btn ghost" id="prev">ก่อนหน้า</button><span id="pos" aria-live="polite"></span><button type="button" class="btn" id="next">ถัดไป</button></div>
     <div class="formfoot"><button type="button" class="linkbtn" id="mode"></button><button type="button" class="btn ghost" id="reset">ล้างคำตอบทั้งหมด</button></div>
@@ -299,16 +302,22 @@ document.getElementById('reset').onclick=()=>{document.getElementById('f').reset
 // one-question-at-a-time on phones/tablets (or when chosen); full list on wide screens
 const F=document.getElementById('f'),QS=[...F.querySelectorAll('.q')],mq=matchMedia('(max-width: 899px)');let cur=0,step=false,pref=null;
 try{pref=localStorage.getItem('pdmode')}catch(e){}
-function go(i){cur=Math.max(0,Math.min(N-1,i));QS.forEach((q,j)=>q.classList.toggle('cur',j===cur));
+function go(i,focus){cur=Math.max(0,Math.min(N-1,i));document.getElementById('stepfill').style.width=((cur+1)/N*100)+'%';QS.forEach((q,j)=>q.classList.toggle('cur',j===cur));
  F.querySelectorAll('.sec').forEach(x=>{x.classList.toggle('cursec',x.contains(QS[cur]));if(step)x.open=true});
  document.getElementById('pos').textContent=`ข้อ ${cur+1} / ${N}`;document.getElementById('prev').disabled=cur===0;
- document.getElementById('next').textContent=cur===N-1?'ดูผลสรุป':'ถัดไป'}
+ document.getElementById('next').textContent=cur===N-1?'ดูผลสรุป':'ถัดไป';
+ if(step&&focus){const q=QS[cur];q.scrollIntoView({block:'nearest',behavior:'smooth'});(q.querySelector('input:checked')||q.querySelector('input')).focus({preventScroll:true})}}
 function apply(){step=pref?pref==='step':mq.matches;F.classList.toggle('step',step);document.getElementById('mode').textContent=step?'ดูทุกข้อในหน้าเดียว':'ตอบทีละข้อ';go(cur)}
-document.getElementById('prev').onclick=()=>go(cur-1);
-document.getElementById('next').onclick=()=>cur===N-1?show():go(cur+1);
+document.getElementById('prev').onclick=()=>go(cur-1,1);
+document.getElementById('next').onclick=()=>cur===N-1?show():go(cur+1,1);
 document.getElementById('mode').onclick=()=>{pref=step?'list':'step';try{localStorage.setItem('pdmode',pref)}catch(e){}apply();F.scrollIntoView({block:'start'})};
 mq.addEventListener?.('change',apply);
-F.addEventListener('change',e=>{if(step&&QS[cur].contains(e.target)&&cur<N-1){const at=cur;setTimeout(()=>{if(cur===at)go(cur+1)},350)}});
+F.addEventListener('change',()=>{try{navigator.vibrate?.(8)}catch(e){}});
+// keyboard in one-at-a-time mode: 1/2/3 answer, arrows move (only while the form is on screen)
+addEventListener('keydown',e=>{if(!step||e.altKey||e.ctrlKey||e.metaKey)return;const r=F.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+ const k={'1':0,'2':1,'3':2}[e.key];if(k!==undefined){QS[cur].querySelectorAll('input')[k].click();e.preventDefault()}
+ else if(e.key==='ArrowRight'&&!e.target.matches('input')){cur===N-1?show():go(cur+1,1)}else if(e.key==='ArrowLeft'&&!e.target.matches('input')){go(cur-1,1)}});
+F.addEventListener('change',e=>{if(step&&QS[cur].contains(e.target)&&cur<N-1){const at=cur;setTimeout(()=>{if(cur===at)go(cur+1,1)},350)}});
 apply();
 }
 </script>
@@ -404,42 +413,70 @@ document.getElementById('trgo').onclick=async()=>{const o=document.getElementByI
 </script>
 <script>
 {
-// 3D progress scene: a spiral ribbon that grows with answers, tulip (Parkinson's symbol) at its centre, one shadow-casting key light.
+// 3D progress scene: a spiral ribbon that grows with answers toward a tulip (Parkinson's symbol) that blooms at 100%.
+// Lighting: sky/ground fill, one warm shadow-casting key, cool rim, faint red bounce under the flower.
 const fig=document.getElementById('fig'),cv=document.getElementById('gl');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css=v=>{fig.style.color=`var(${v})`;return getComputedStyle(fig).color};
 import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js').then(T=>{
- const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
- r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;
- const sc=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.1,50);cam.position.set(0,6.6,7.4);cam.lookAt(0,.5,0);
- sc.add(new T.HemisphereLight(0xffffff,0x8aa392,1.1));
- const key=new T.DirectionalLight(0xfff4e6,2.6);key.position.set(3.5,7,2.5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=3;
- Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:20});sc.add(key);
- const rim=new T.DirectionalLight(0xffd0d8,.8);rim.position.set(-4,3,-4);sc.add(rim);
- const ground=new T.Mesh(new T.CircleGeometry(3.6,64),new T.ShadowMaterial({opacity:.22}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;sc.add(ground);
+ const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'low-power'});
+ r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;
+ r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,50),camBase=new T.Vector3(0,6.9,8.4),look=new T.Vector3(0,.6,0);
+ cam.position.copy(camBase);cam.lookAt(look);
+ const hemi=new T.HemisphereLight(0xf4fbff,0x7d9a86,1.0);sc.add(hemi);
+ const key=new T.DirectionalLight(0xffe9d2,2.8);key.position.set(3.2,7.5,2.6);key.castShadow=true;
+ key.shadow.mapSize.set(1024,1024);key.shadow.radius=4;key.shadow.bias=-.0004;key.shadow.normalBias=.02;
+ Object.assign(key.shadow.camera,{left:-3.3,right:3.3,top:3.3,bottom:-3.3,near:2,far:16});sc.add(key);
+ const rim=new T.DirectionalLight(0xcfe3ff,1.1);rim.position.set(-4,3.5,-4.5);sc.add(rim);
+ const bounce=new T.PointLight(0xff4d6a,0,2.4,2);bounce.position.set(0,.5,0);sc.add(bounce);
+ // pedestal + baked contact shadow so the flower stays grounded even where the shadow map is soft
+ const discM=new T.MeshStandardMaterial({roughness:.9}),disc=new T.Mesh(new T.CylinderGeometry(2.7,2.82,.18,96),discM);
+ disc.position.y=-.09;disc.receiveShadow=true;sc.add(disc);
+ const aoC=document.createElement('canvas');aoC.width=aoC.height=128;{const g=aoC.getContext('2d'),gr=g.createRadialGradient(64,64,2,64,64,64);gr.addColorStop(0,'rgba(10,30,20,.45)');gr.addColorStop(1,'rgba(10,30,20,0)');g.fillStyle=gr;g.fillRect(0,0,128,128)}
+ const ao=new T.Mesh(new T.PlaneGeometry(1.3,1.3),new T.MeshBasicMaterial({map:new T.CanvasTexture(aoC),transparent:true,depthWrite:false}));ao.rotation.x=-Math.PI/2;ao.position.y=.004;sc.add(ao);
+ const theme=()=>{discM.color.set(css('--card'));hemi.intensity=discM.color.getHSL({}).l<.3?.65:1};theme();
+ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{theme();kick()});
+ new MutationObserver(()=>{theme();kick()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
  const g=new T.Group();sc.add(g);
- // spiral path, rising slightly so it reads as 3D
- const P=[];for(let a=0;a<=6*Math.PI;a+=.06){const rr=.2+a*.12;P.push(new T.Vector3(rr*Math.cos(a),.08+a*.015,rr*Math.sin(a)))}
+ const P=[];for(let a=0;a<=6*Math.PI;a+=.06){const rr=.2+a*.12;P.push(new T.Vector3(rr*Math.cos(a),.1+a*.016,rr*Math.sin(a)))}
  const curve=new T.CatmullRomCurve3(P),seg=600,rad=10;
- const mk=(c,o)=>{const m=new T.Mesh(new T.TubeGeometry(curve,seg,.06,rad,false),new T.MeshStandardMaterial({color:c,roughness:.45,metalness:.05,transparent:o<1,opacity:o}));g.add(m);return m};
- const ghost=mk(0xc9d3cd,.35),tube=mk(0x2f6b3a,1);tube.castShadow=true;
- const full=tube.geometry.index.count;tube.geometry.setDrawRange(0,0);
- // tulip: lathe cup + stem
- const cupPts=[];for(let i=0;i<=10;i++){const t=i/10;cupPts.push(new T.Vector2(.05+.26*Math.sin(t*Math.PI*.85),t*.5))}
- const red=new T.MeshStandardMaterial({color:0xc4122f,roughness:.35,side:T.DoubleSide});
- const tulip=new T.Group(),cup=new T.Mesh(new T.LatheGeometry(cupPts,40),red);cup.position.y=.75;cup.castShadow=true;
- for(let k=0;k<3;k++){const pt=new T.Mesh(new T.SphereGeometry(.17,24,16),red);pt.scale.set(.75,1.5,.45);const a=k*2*Math.PI/3;pt.position.set(.16*Math.cos(a),1.13,.16*Math.sin(a));pt.rotation.y=-a;pt.castShadow=true;tulip.add(pt)}
- const stem=new T.Mesh(new T.CylinderGeometry(.03,.035,.78,12),new T.MeshStandardMaterial({color:0x2f6b3a,roughness:.6}));stem.position.y=.39;stem.castShadow=true;
- tulip.add(cup,stem);tulip.scale.setScalar(1.35);g.add(tulip);
- let shown=0,target=window.pdP||0,vis=true,raf=0;
- const size=()=>{const w=fig.clientWidth,h=fig.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+ const ghost=new T.Mesh(new T.TubeGeometry(curve,seg,.05,8,false),new T.MeshStandardMaterial({color:0xc9d3cd,roughness:.8,transparent:true,opacity:.35}));g.add(ghost);
+ const tg=new T.TubeGeometry(curve,seg,.065,rad,false),cols=[],c0=new T.Color(0x9fd4a8),c1=new T.Color(0x1f5a2c),tmp=new T.Color();
+ for(let i=0;i<tg.attributes.position.count;i++){tmp.copy(c0).lerp(c1,Math.floor(i/(rad+1))/seg);cols.push(tmp.r,tmp.g,tmp.b)}
+ tg.setAttribute('color',new T.Float32BufferAttribute(cols,3));
+ const tube=new T.Mesh(tg,new T.MeshPhysicalMaterial({vertexColors:true,roughness:.32,clearcoat:.5,clearcoatRoughness:.3}));tube.castShadow=true;g.add(tube);
+ const full=tg.index.count;tg.setDrawRange(0,0);
+ const bead=new T.Mesh(new T.SphereGeometry(.11,24,16),new T.MeshPhysicalMaterial({color:0x2f6b3a,roughness:.25,clearcoat:1}));bead.castShadow=true;bead.visible=false;g.add(bead);
+ // tulip: lathe cup, two rings of hinged petals (they open as progress grows), stem and two leaves
+ const petalM=new T.MeshPhysicalMaterial({color:0xc4122f,roughness:.5,sheen:1,sheenColor:new T.Color(0xff9aaa),sheenRoughness:.45,clearcoat:.15,side:T.DoubleSide});
+ const greenM=new T.MeshStandardMaterial({color:0x2f6b3a,roughness:.55});
+ const tulip=new T.Group(),cupPts=[];for(let i=0;i<=10;i++){const t=i/10;cupPts.push(new T.Vector2(.05+.24*Math.sin(t*Math.PI*.85),t*.42))}
+ const cup=new T.Mesh(new T.LatheGeometry(cupPts,40),petalM);cup.position.y=.75;cup.castShadow=true;tulip.add(cup);
+ const petalG=new T.SphereGeometry(.17,24,16);petalG.translate(0,.17,0);const hinges=[];
+ for(let k=0;k<6;k++){const inner=k>=3,a=k*2*Math.PI/3+(inner?Math.PI/3:0),h=new T.Group(),pm=new T.Mesh(petalG,petalM);
+  pm.scale.set(inner?.65:.78,inner?1.35:1.5,.42);pm.castShadow=true;h.add(pm);h.position.set((inner?.09:.15)*Math.cos(a),.86,(inner?.09:.15)*Math.sin(a));h.rotation.y=-a+Math.PI/2;tulip.add(h);hinges.push([h,inner])}
+ const stem=new T.Mesh(new T.CylinderGeometry(.028,.036,.8,12),greenM);stem.position.y=.4;stem.castShadow=true;tulip.add(stem);
+ for(const s of[1,-1]){const lf=new T.Mesh(new T.SphereGeometry(.1,16,12),greenM);lf.scale.set(.9,3.2,.25);lf.position.set(.11*s,.32,0);lf.rotation.z=-.5*s;lf.castShadow=true;tulip.add(lf)}
+ tulip.scale.setScalar(1.35);g.add(tulip);
+ let shown=0,target=window.pdP||0,vis=true,raf=0,pulse=0,px=0,py=0,tx=0,ty=0;
+ const size=()=>{const w=fig.clientWidth,h=fig.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
  const ro=new ResizeObserver(()=>{size();kick()});ro.observe(fig);
  const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting;kick()});io.observe(fig);
- function frame(t){raf=0;shown+= still?target-shown:(target-shown)*.08;if(Math.abs(target-shown)<.001)shown=target;
-  tube.geometry.setDrawRange(0,Math.floor(full*shown/ (rad*6))*rad*6);
+ if(!still&&matchMedia('(pointer: fine)').matches)addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5;kick()},{passive:true});
+ function frame(t){raf=0;const k=still?1:.08;shown+=(target-shown)*k;if(Math.abs(target-shown)<.001)shown=target;
+  tg.setDrawRange(0,Math.floor(full*shown/(rad*6))*rad*6);
+  bead.visible=shown>.01&&shown<.999;if(bead.visible)bead.position.copy(curve.getPointAt(Math.min(1,shown)));
+  const open=shown**2;hinges.forEach(([h,inner])=>h.rotation.x=-(inner?.05+.3*open:.1+.75*open));
+  bounce.intensity=.6+2.2*shown;
+  pulse*=still?0:.9;tulip.scale.setScalar(1.35*(1+.07*Math.sin(pulse*Math.PI)));
+  px+=(tx-px)*.06;py+=(ty-py)*.06;cam.position.set(camBase.x+px*1.4,camBase.y-py*.8,camBase.z);cam.lookAt(look);
   if(!still){g.rotation.y=t*.00012;tulip.rotation.z=Math.sin(t*.0012)*.03}
-  r.render(sc,cam);if(vis&&(!still||shown!==target))raf=requestAnimationFrame(frame)}
+  r.render(sc,cam);
+  const busy=Math.abs(target-shown)>0||pulse>.01||Math.abs(tx-px)+Math.abs(ty-py)>.002;
+  if(vis&&(!still||busy))raf=requestAnimationFrame(frame)}
  function kick(){if(!raf&&vis)raf=requestAnimationFrame(frame)}
- addEventListener('pdprogress',e=>{target=e.detail;kick()});
+ addEventListener('pdprogress',e=>{if(e.detail>target)pulse=1;target=e.detail;kick()});
  size();kick();fig.classList.add('gl');
 }).catch(()=>{/* keep the flat SVG spiral */});
 }
