@@ -136,6 +136,9 @@ form.step .stepnav .btn{margin:0;min-height:52px}#pos{font:600 16px Anuphan,sans
 @keyframes qin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
 .stepbar{display:none;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:2px 0 10px}.stepbar i{display:block;height:100%;width:0;background:var(--leaf);border-radius:3px;transition:width .3s ease}
 form.step .stepbar{display:block}
+.tsub{font-size:20px;margin:26px 0 0}
+.warnbox{background:color-mix(in srgb,var(--red) 10%,var(--bg));border-left:5px solid var(--red);border-radius:10px;padding:12px 14px;margin:12px 0 0;font-size:16px}.warnbox.small{margin:0;font-size:15px;padding:8px 12px}
+.phase{min-height:1.6em;margin:0;font:600 18px Anuphan,sans-serif;color:var(--leaf)}.phase:empty{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -174,6 +177,7 @@ form.step .stepbar{display:block}
 <section class="band tests" id="tests"><div class="wrap"><details class="fold" id="testsd">
   <summary><h2>แบบทดสอบการเคลื่อนไหว (ทดลอง)</h2></summary>
   <p class="lead" style="margin-top:4px">วัดการเคลื่อนไหวด้วยหน้าจอสัมผัส กล้อง และเซนเซอร์ของมือถือ ทุกอย่างประมวลผลในเครื่องของคุณ ไม่มีการบันทึกภาพหรือส่งข้อมูลออกไป ตัวเลขที่ได้ใช้ดูแนวโน้มและเปรียบเทียบมือซ้ายกับขวาเท่านั้น ยังไม่มีเกณฑ์ปกติที่ยืนยันแล้ว</p>
+  <h3 class="tsub">การใช้มือ</h3>
   <div class="tgrid">
     <article class="tcard">
       <h3>1. วาดเส้นก้นหอย</h3>
@@ -204,6 +208,51 @@ form.step .stepbar{display:block}
   <h3 style="font-size:22px;margin-top:28px">ผลเปรียบเทียบซ้าย/ขวา</h3>
   <div class="scroll"><table class="cmp"><thead><tr><th>การทดสอบ</th><th>มือขวา</th><th>มือซ้าย</th></tr></thead><tbody id="cmp"></tbody></table></div>
   <p class="h" style="margin-top:10px">อาการของโรคพาร์กินสันมักเริ่มที่ร่างกายซีกเดียว ความต่างระหว่างสองข้างจึงน่าสนใจกว่าตัวเลขของข้างใดข้างหนึ่ง ทั้งนี้ผลขึ้นกับอุปกรณ์ แสง และวิธีทำมาก หากผลต่างกันชัดเจนหรือรู้สึกผิดปกติ ควรปรึกษาแพทย์</p>
+  <h3 class="tsub">การเดิน การทรงตัว เสียง และใบหน้า</h3>
+  <p class="warnbox" role="note"><b>ความปลอดภัย</b> ทำแบบทดสอบการเดิน ลุกเดิน และการทรงตัว เฉพาะเมื่อมีคนอยู่ใกล้ ๆ คอยประคอง บนพื้นเรียบไม่ลื่น ไม่มีสิ่งกีดขวาง ถ้าเคยหกล้มบ่อย ทรงตัวไม่ได้ หรือรู้สึกเวียนศีรษะ ให้ข้ามแบบทดสอบเหล่านี้ และหยุดทันทีเมื่อรู้สึกไม่มั่นคง</p>
+  <div class="tgrid">
+    <article class="tcard">
+      <h3>4. การเดิน 10 เมตร</h3>
+      <p class="h">กดเริ่ม แล้วเดินตรงไป 10 เมตรด้วยความเร็วปกติ เมื่อถึงแล้วหยุดยืนนิ่ง แล้วกดหยุด ระบบจะนับก้าว ความสม่ำเสมอ และการแกว่งแขน</p>
+      <div class="hands"><label><input type="radio" name="gm" value="hand" checked><span>ถือมือถือในมือ แกว่งแขนตามปกติ</span></label><label><input type="radio" name="gm" value="pocket"><span>ใส่กระเป๋ากางเกง</span></label></div>
+      <p class="phase" id="gph" aria-live="polite"></p>
+      <button type="button" class="btn" id="ggo">เริ่มเดิน</button>
+      <div class="out" id="gout" aria-live="polite"></div>
+    </article>
+    <article class="tcard">
+      <h3>5. ลุกเดินกลับตัว (Timed Up and Go)</h3>
+      <p class="h">นั่งเก้าอี้มีพนักพิง ถือมือถือแนบอก กดเริ่ม เมื่อได้ยินเสียงสัญญาณให้ลุกขึ้น เดิน 3 เมตร กลับตัว เดินกลับมานั่ง แล้วกดหยุด</p>
+      <p class="warnbox small">มีคนยืนข้าง ๆ เสมอ ใช้ไม้เท้าหรืออุปกรณ์ช่วยเดินตามปกติได้</p>
+      <p class="phase" id="tugph" aria-live="polite"></p>
+      <button type="button" class="btn" id="tuggo">เริ่ม</button>
+      <div class="out" id="tugout" aria-live="polite"></div>
+    </article>
+    <article class="tcard">
+      <h3>6. การทรงตัวยืนนิ่ง</h3>
+      <p class="h">ยืนเท้าชิดกัน ใช้มือทั้งสองแนบมือถือไว้กลางอก กดเริ่ม ยืนลืมตา 30 วินาที เมื่อได้ยินเสียงสัญญาณสองครั้งให้หลับตาอีก 30 วินาที เสียงสามครั้งคือจบ</p>
+      <p class="warnbox small">ต้องมีคนยืนข้าง ๆ คอยประคองตอนหลับตา ยืนใกล้ผนังหรือมุมห้อง</p>
+      <p class="phase" id="balph" aria-live="polite"></p>
+      <button type="button" class="btn" id="balgo">เริ่ม 60 วินาที</button>
+      <div class="out" id="balout" aria-live="polite"></div>
+    </article>
+    <article class="tcard">
+      <h3>7. ทดสอบเสียง</h3>
+      <p class="h">อยู่ในที่เงียบ ถือมือถือห่างปากประมาณหนึ่งคืบ กดเริ่ม แล้วออกเสียง “อา” ยาว ๆ ดังสม่ำเสมอ 6 วินาที ไม่มีการบันทึกเสียงเก็บไว้</p>
+      <canvas id="vc" class="axc" aria-label="กราฟความดังของเสียง"></canvas>
+      <button type="button" class="btn" id="vgo">เริ่มออกเสียง 6 วินาที</button>
+      <div class="out" id="vout" aria-live="polite"></div>
+    </article>
+    <article class="tcard">
+      <h3>8. ใบหน้า: กะพริบตาและสีหน้า</h3>
+      <p class="h">วางมือถือให้กล้องเห็นใบหน้าชัด มองกล้องตามปกติ 30 วินาที (ระบบนับการกะพริบตา) จากนั้นเมื่อมีข้อความขึ้น ให้ยิ้มกว้างที่สุด 5 วินาที ไม่มีการบันทึกภาพ</p>
+      <div class="cam"><video id="fvid" playsinline muted></video><canvas id="fov"></canvas><div class="camtxt" id="ftxt">กล้องยังไม่เปิด</div></div>
+      <button type="button" class="btn" id="fgo">เปิดกล้องและเริ่ม</button>
+      <div class="out" id="fout" aria-live="polite"></div>
+    </article>
+  </div>
+  <h3 style="font-size:22px;margin-top:28px">ผลการทดสอบการเดิน การทรงตัว เสียง และใบหน้า</h3>
+  <div class="scroll"><table class="cmp"><thead><tr><th>การทดสอบ</th><th>ผล</th><th>ช่วงอ้างอิงโดยประมาณ</th></tr></thead><tbody id="cmp2"></tbody></table></div>
+  <p class="h" style="margin-top:10px">ช่วงอ้างอิงมาจากงานวิจัยในผู้ใหญ่ทั่วไป ใช้ดูคร่าว ๆ เท่านั้น ค่าจากมือถือแต่ละรุ่นต่างกันมาก ให้ดูแนวโน้มเมื่อทำซ้ำในเครื่องเดิม</p>
 </details></div></section>
 
 <section class="band" id="hist"><div class="wrap"><details class="fold" id="histd">
@@ -225,6 +274,11 @@ form.step .stepbar{display:block}
     <li>Goetz CG, et al. Movement Disorder Society-sponsored revision of the Unified Parkinson's Disease Rating Scale (MDS-UPDRS). <i>Mov Disord</i> 2008;23(15):2129–2170. (ท่าเคาะนิ้ว ข้อ 3.4: ดูความเร็ว ระยะ และการแคบลงเรื่อย ๆ) <a href="https://pubmed.ncbi.nlm.nih.gov/?term=MDS-UPDRS+Goetz+2008+clinimetric">PubMed</a></li>
     <li>Pullman SL. Spiral analysis: a new technique for measuring tremor with a digitizing tablet. <i>Mov Disord</i> 1998;13 Suppl 3:85–89. (การวาดก้นหอย) <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Spiral+analysis+a+new+technique+for+measuring+tremor+with+a+digitizing+tablet">PubMed</a></li>
     <li>Deuschl G, et al. Consensus statement of the Movement Disorder Society on tremor. <i>Mov Disord</i> 1998;13 Suppl 3:2–23. (ช่วงความถี่ของอาการสั่น) <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Consensus+statement+of+the+Movement+Disorder+Society+on+tremor">PubMed</a></li>
+    <li>Studenski S, et al. Gait speed and survival in older adults. <i>JAMA</i> 2011;305(1):50–58. (ความเร็วการเดิน) <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Gait+speed+and+survival+in+older+adults+Studenski">PubMed</a></li>
+    <li>Podsiadlo D, Richardson S. The timed “Up &amp; Go”: a test of basic functional mobility for frail elderly persons. <i>J Am Geriatr Soc</i> 1991;39(2):142–148. และ CDC STEADI: TUG ตั้งแต่ 12 วินาทีขึ้นไปเสี่ยงหกล้ม <a href="https://pubmed.ncbi.nlm.nih.gov/?term=timed+Up+and+Go+Podsiadlo+Richardson">PubMed</a></li>
+    <li>Arora S, et al. Detecting and monitoring the symptoms of Parkinson's disease using smartphones: a pilot study. <i>Parkinsonism Relat Disord</i> 2015;21(6):650–653. (เดิน ทรงตัว เสียง ด้วยมือถือ) <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Detecting+and+monitoring+the+symptoms+of+Parkinson%27s+disease+using+smartphones+pilot">PubMed</a></li>
+    <li>Little MA, et al. Suitability of dysphonia measurements for telemonitoring of Parkinson's disease. <i>IEEE Trans Biomed Eng</i> 2009;56(4):1015–1022. (การออกเสียง “อา” ยาว) <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Suitability+of+dysphonia+measurements+for+telemonitoring+of+Parkinson%27s+disease">PubMed</a></li>
+    <li>Karson CN. Spontaneous eye-blink rates and dopaminergic systems. <i>Brain</i> 1983;106(3):643–653. (อัตราการกะพริบตา) <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Spontaneous+eye-blink+rates+and+dopaminergic+systems">PubMed</a></li>
   </ol>
 </details></div></section>
 
@@ -413,6 +467,104 @@ document.getElementById('trgo').onclick=async()=>{const o=document.getElementByI
 </script>
 <script>
 {
+// ---- body tests: gait, TUG, balance, voice, face. Pure analysis exposed as window.PDB for the self-check ----
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:NaN,sd=a=>{const m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)**2)))};
+const movavg=(a,w)=>{const o=[],h=Math.max(1,Math.floor(w/2));let s=0,q=[];for(let i=0;i<a.length+h;i++){if(i<a.length){q.push(a[i]);s+=a[i]}if(q.length>2*h+1)s-=q.shift();if(i>=h)o.push(s/q.length)}return o};
+const fsOf=t=>(t.length-1)/((t[t.length-1]-t[0])/1000);
+// steps = peaks of detrended, smoothed acceleration magnitude, at least 0.3 s apart
+function steps(t,mag){if(t.length<20)return null;const fs=fsOf(t),hp=mag.map((v,i,a)=>v),base=movavg(hp,Math.round(fs)),d=movavg(hp.map((v,i)=>v-base[i]),Math.max(1,Math.round(fs*.12)));
+ const th=sd(d)*.6,gap=.3*fs,pk=[];for(let i=1;i<d.length-1;i++)if(d[i]>th&&d[i]>=d[i-1]&&d[i]>d[i+1]&&(!pk.length||i-pk[pk.length-1]>gap))pk.push(i);return pk.map(i=>t[i])}
+function gait(t,mag,gyro){const p=steps(t,mag);if(!p||p.length<4)return null;const iv=p.slice(1).map((x,i)=>(x-p[i])/1000),dur=(p[p.length-1]-p[0])/1000;
+ return{n:p.length,cad:60/mean(iv),cv:sd(iv)/mean(iv)*100,dur,speed:10/(dur+mean(iv)),swing:gyro?sd(gyro):NaN}}
+// TUG: from "go" beep to the last moment of movement; the turn is the longest stretch of strong rotation
+function tug(t,mag,gyro,go){if(t.length<20)return null;const fs=fsOf(t),g0=mean(mag.slice(0,Math.max(5,Math.round(fs*.5)))),act=movavg(mag.map(v=>Math.abs(v-g0)),Math.round(fs*.3));
+ const th=Math.max(.6,sd(act)*.5);let last=-1;for(let i=act.length-1;i>=0;i--)if(act[i]>th){last=i;break}if(last<0||t[last]<=go)return null;
+ const gs=movavg(gyro,Math.round(fs*.4)),pm=Math.max(...gs),pi=gs.indexOf(pm);let a=pi,b=pi;while(a>0&&gs[a]>pm*.4)a--;while(b<gs.length-1&&gs[b]>pm*.4)b++;
+ return{time:(t[last]-go)/1000,turn:(t[b]-t[a])/1000}}
+function sway(ax,ay,az){const r=[ax,ay,az].map(a=>{const m=movavg(a,30);return sd(a.map((v,i)=>v-m[i]))});return Math.hypot(...r)}
+// voice: per-frame RMS and autocorrelation pitch
+function pitch(buf,fs){const n=buf.length,mn=Math.floor(fs/400),mx=Math.floor(fs/70);let e=0;for(const v of buf)e+=v*v;if(e<1e-6)return 0;let best=0,bl=0;
+ for(let l=mn;l<=mx;l++){let s=0;for(let i=0;i+l<n;i++)s+=buf[i]*buf[i+l];s/=e;if(s>best){best=s;bl=l}}return best>.5?fs/bl:0}
+function voice(fr){const v=fr.filter(f=>f.f0>0),mx=Math.max(...fr.map(f=>f.rms));const vv=v.filter(f=>f.rms>mx*.25);if(vv.length<10)return null;
+ const rel=(k)=>mean(vv.slice(1).map((f,i)=>Math.abs(f[k]-vv[i][k])/((f[k]+vv[i][k])/2)))*100,db=vv.map(f=>20*Math.log10(f.rms));
+ return{db:mean(db),dbsd:sd(db),f0:mean(vv.map(f=>f.f0)),jit:rel('f0'),shim:rel('rms'),dur:vv.length/fr.length*6}}
+function blinks(t,b){let n=0,closed=false;for(const v of b){if(!closed&&v>.45){closed=true;n++}else if(closed&&v<.25)closed=false}const min=(t[t.length-1]-t[0])/60000;return{n,rate:min>0?n/min:NaN}}
+window.PDB={steps,gait,tug,sway,pitch,voice,blinks};
+
+const $=id=>document.getElementById(id),f2=(x,d=1)=>Number.isFinite(x)?x.toFixed(d):'-';
+const dl=rows=>`<dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`,err=m=>`<p class="err">${m}</p>`;
+const B=()=>{const R=window.pdR||(window.pdR={R:{},L:{}});return R.B||(R.B={})};
+// [key, label, decimals, reference]
+const ROWS=window.PDB_ROWS=[['gaitCad','เดิน: ก้าวต่อนาที',0,'ประมาณ 100–120'],['gaitSpeed','เดิน: ความเร็ว (เมตร/วินาที)',2,'ประมาณ 1.0–1.4'],['gaitCv','เดิน: ความไม่สม่ำเสมอของก้าว (%)',1,'ต่ำกว่าประมาณ 4'],['gaitSwing','เดิน: การแกว่งแขน (องศา/วินาที)',0,'-'],
+ ['tugT','TUG: เวลารวม (วินาที)',1,'น้อยกว่า 12'],['tugTurn','TUG: ช่วงกลับตัว (วินาที)',1,'-'],['balOpen','ทรงตัว ลืมตา: การโยก (m/s²)',3,'-'],['balClosed','ทรงตัว หลับตา: การโยก (m/s²)',3,'-'],['balRatio','ทรงตัว: หลับตา ÷ ลืมตา',2,'-'],
+ ['vDb','เสียง: ความดังเฉลี่ย (dB เทียบกับเต็มสเกล)',1,'-'],['vF0','เสียง: ระดับเสียง (Hz)',0,'-'],['vJit','เสียง: ความสั่นของระดับเสียง (%)',2,'-'],['vShim','เสียง: ความสั่นของความดัง (%)',2,'-'],
+ ['fBlink','ใบหน้า: กะพริบตาต่อนาที',1,'ประมาณ 10–20'],['fSmile','ใบหน้า: ระดับการยิ้ม (0–100)',0,'-']];
+function cmp2(){const b=B();$('cmp2').innerHTML=ROWS.map(([k,l,d,ref])=>`<tr><td>${l}</td><td>${f2(b[k],d)}</td><td>${ref}</td></tr>`).join('')}
+cmp2();
+let ac=null;function beep(n=1,f=880){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+i*.3;o.frequency.value=f;g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.4,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+.22);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+.25)}}catch(e){}try{navigator.vibrate?.(n>1?[120,80,120]:150)}catch(e){}}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function motionOK(out){if(!('DeviceMotionEvent' in window)){out.innerHTML=err('อุปกรณ์นี้ไม่มีเซนเซอร์การเคลื่อนไหว ให้เปิดหน้านี้บนมือถือ');return false}
+ try{if(typeof DeviceMotionEvent.requestPermission==='function'&&await DeviceMotionEvent.requestPermission()!=='granted')throw 0}catch(e){out.innerHTML=err('ไม่ได้รับอนุญาตให้ใช้เซนเซอร์ (บน iPhone ต้องเปิดจากลิงก์ https และกดอนุญาต)');return false}return true}
+function recorder(){const d={t:[],mag:[],gyro:[],ax:[],ay:[],az:[]};const on=e=>{const g=e.accelerationIncludingGravity,a=e.acceleration?.x!=null?e.acceleration:null,r=e.rotationRate;if(g?.x==null)return;
+ d.t.push(performance.now());d.mag.push(Math.hypot(g.x,g.y,g.z));d.gyro.push(r?Math.hypot(r.alpha||0,r.beta||0,r.gamma||0):0);const s=a||g;d.ax.push(s.x);d.ay.push(s.y);d.az.push(s.z)};
+ addEventListener('devicemotion',on);d.stop=()=>removeEventListener('devicemotion',on);return d}
+const noData=out=>out.innerHTML=err('ไม่ได้รับข้อมูลจากเซนเซอร์ ให้เปิดหน้านี้บนมือถือผ่านลิงก์ https');
+function stopper(btn,label){return new Promise(r=>{btn.disabled=false;btn.textContent=label;btn.onclick=()=>r()})}
+
+// 4. gait
+$('ggo').onclick=async function run(){const b=$('ggo'),o=$('gout'),ph=$('gph');o.innerHTML='';if(!await motionOK(o))return;b.disabled=true;
+ const mode=document.querySelector('input[name=gm]:checked').value;ph.textContent='เตรียมตัว…';beep(1,660);await wait(1500);ph.textContent='เริ่มเดินได้เลย';beep(1,990);
+ const d=recorder();await stopper(b,'หยุด (เมื่อเดินครบ 10 เมตร)');d.stop();b.onclick=run;b.textContent='เดินอีกครั้ง';ph.textContent='';
+ if(d.t.length<50){noData(o);return}const r=gait(d.t,d.mag,mode==='hand'?d.gyro:null);
+ if(!r){o.innerHTML=err('ตรวจจับก้าวได้น้อยเกินไป ลองเดินอีกครั้งโดยถือมือถือให้มั่นคง');return}
+ Object.assign(B(),{gaitCad:r.cad,gaitSpeed:r.speed,gaitCv:r.cv,gaitSwing:r.swing});cmp2();
+ o.innerHTML=dl([['จำนวนก้าว',r.n],['ก้าวต่อนาที',f2(r.cad,0)],['ความเร็วโดยประมาณ',f2(r.speed,2)+' m/s'],['ความไม่สม่ำเสมอของก้าว',f2(r.cv,1)+' %'],['การแกว่งแขน',mode==='hand'?f2(r.swing,0)+' °/s':'-']])};
+// 5. TUG
+$('tuggo').onclick=async function run(){const b=$('tuggo'),o=$('tugout'),ph=$('tugph');o.innerHTML='';if(!await motionOK(o))return;b.disabled=true;
+ const d=recorder();for(const n of[3,2,1]){ph.textContent=`เตรียมลุก… ${n}`;beep(1,660);await wait(1000)}ph.textContent='ลุก เดิน 3 เมตร กลับตัว แล้วกลับมานั่ง';beep(1,990);const go=performance.now();
+ await stopper(b,'หยุด (เมื่อนั่งลงแล้ว)');d.stop();b.onclick=run;b.textContent='ทดสอบอีกครั้ง';ph.textContent='';
+ if(d.t.length<50){noData(o);return}const r=tug(d.t,d.mag,d.gyro,go);if(!r){o.innerHTML=err('ตรวจจับการเคลื่อนไหวไม่ได้ ลองใหม่โดยถือมือถือแนบอกตลอดการทดสอบ');return}
+ Object.assign(B(),{tugT:r.time,tugTurn:r.turn});cmp2();
+ o.innerHTML=dl([['เวลารวม',f2(r.time,1)+' s'],['ช่วงกลับตัว',f2(r.turn,1)+' s']])+(r.time>=12?'<p class="h" style="margin-top:8px">เวลาตั้งแต่ 12 วินาทีขึ้นไปสัมพันธ์กับความเสี่ยงหกล้มในผู้สูงอายุ ควรปรึกษาแพทย์</p>':'')};
+// 6. balance
+$('balgo').onclick=async function(){const b=$('balgo'),o=$('balout'),ph=$('balph');o.innerHTML='';if(!await motionOK(o))return;b.disabled=true;const res=[];
+ const phase=async(label)=>{const d=recorder(),t0=performance.now();while(performance.now()-t0<30000){ph.textContent=`${label} กำลังวัด… ${Math.ceil(30-(performance.now()-t0)/1000)} วินาที`;await wait(250)}d.stop();
+  const k=d.t.findIndex(x=>x-t0>2000);return d.t.length>100?sway(d.ax.slice(k),d.ay.slice(k),d.az.slice(k)):NaN};
+ beep(1,990);res.push(await phase('ลืมตา'));beep(2,660);await wait(1500);res.push(await phase('หลับตา'));beep(3,990);ph.textContent='';b.disabled=false;b.textContent='ทดสอบอีกครั้ง';
+ if(!res.every(Number.isFinite)){noData(o);return}Object.assign(B(),{balOpen:res[0],balClosed:res[1],balRatio:res[1]/res[0]});cmp2();
+ o.innerHTML=dl([['การโยก ลืมตา',f2(res[0],3)+' m/s²'],['การโยก หลับตา',f2(res[1],3)+' m/s²'],['หลับตา ÷ ลืมตา',f2(res[1]/res[0],2)]])};
+// 7. voice
+$('vgo').onclick=async function(){const b=$('vgo'),o=$('vout'),c=$('vc'),x=c.getContext('2d');o.innerHTML='';b.disabled=true;let st=null;
+ try{if(!navigator.mediaDevices?.getUserMedia)throw 0;st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+ catch(e){o.innerHTML=err('ใช้ไมโครโฟนไม่ได้ ถ้าเปิดในหน้าตัวอย่างของ Claude ไมโครโฟนจะถูกปิดไว้ ให้เปิดจากลิงก์เว็บไซต์ (https) และกดอนุญาต');b.disabled=false;return}
+ const A=new (window.AudioContext||window.webkitAudioContext)(),src=A.createMediaStreamSource(st),an=A.createAnalyser();an.fftSize=2048;src.connect(an);const buf=new Float32Array(2048),fr=[],t0=performance.now();
+ const W=c.width=c.clientWidth*devicePixelRatio,H=c.height=c.clientHeight*devicePixelRatio;x.clearRect(0,0,W,H);x.fillStyle=getComputedStyle(b).backgroundColor;
+ while(performance.now()-t0<6000){an.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;const rms=Math.sqrt(s/buf.length);fr.push({rms,f0:pitch(buf,A.sampleRate)});
+  const px=(performance.now()-t0)/6000*W,hh=Math.min(1,rms*8)*H;x.fillRect(px,(H-hh)/2,Math.max(2,W/360),hh);b.textContent=`กำลังวัด… ${Math.ceil(6-(performance.now()-t0)/1000)} วินาที`;await wait(30)}
+ st.getTracks().forEach(t=>t.stop());A.close();b.disabled=false;b.textContent='ทดสอบอีกครั้ง';
+ const r=voice(fr);if(!r){o.innerHTML=err('ไม่ได้ยินเสียง “อา” ชัดพอ ลองออกเสียงดังขึ้นในที่เงียบ');return}
+ Object.assign(B(),{vDb:r.db,vF0:r.f0,vJit:r.jit,vShim:r.shim});cmp2();
+ o.innerHTML=dl([['ความดังเฉลี่ย',f2(r.db,1)+' dBFS'],['ความดังแกว่ง',f2(r.dbsd,1)+' dB'],['ระดับเสียง',f2(r.f0,0)+' Hz'],['ความสั่นของระดับเสียง',f2(r.jit,2)+' %'],['ความสั่นของความดัง',f2(r.shim,2)+' %'],['ช่วงที่มีเสียง',f2(r.dur,1)+' s']])+'<p class="h" style="margin-top:8px">ค่าโดยประมาณ ขึ้นกับไมโครโฟนและระยะห่าง ใช้เทียบกับครั้งก่อนในเครื่องเดิม</p>'};
+// 8. face
+let fl=null;$('fgo').onclick=async function(){const b=$('fgo'),o=$('fout'),v=$('fvid'),ov=$('fov'),ox=ov.getContext('2d'),tx=$('ftxt');o.innerHTML='';b.disabled=true;let st=null;
+ try{if(!navigator.mediaDevices?.getUserMedia)throw 0;tx.textContent='กำลังขอใช้กล้อง…';st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480}});v.srcObject=st;await v.play();
+  if(!fl){tx.textContent='กำลังโหลดตัวตรวจจับใบหน้า…';const V=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs'),fs=await V.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+   fl=await V.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'},runningMode:'VIDEO',numFaces:1,outputFaceBlendshapes:true})}
+  ov.width=v.videoWidth;ov.height=v.videoHeight;const T=[],BL=[],SM=[];let start=0,smile=0,base=[];
+  await new Promise(done=>{const loop=()=>{const now=performance.now(),res=fl.detectForVideo(v,now),bs=res.faceBlendshapes?.[0]?.categories;ox.clearRect(0,0,ov.width,ov.height);
+   if(bs){const g=n=>bs.find(c=>c.categoryName===n)?.score||0,bl=(g('eyeBlinkLeft')+g('eyeBlinkRight'))/2,sm=(g('mouthSmileLeft')+g('mouthSmileRight'))/2;if(!start)start=now;
+    const el=(now-start)/1000;if(el<30){T.push(now);BL.push(bl);base.push(sm)}else smile=Math.max(smile,sm);
+    ox.fillStyle='#7fc48b';for(const p of res.faceLandmarks[0].filter((_,i)=>i%12===0))ox.fillRect(p.x*ov.width-2,p.y*ov.height-2,4,4)}
+   const el=start?(now-start)/1000:0;tx.textContent=!start?'ให้กล้องเห็นใบหน้าทั้งหมด':el<30?`มองกล้องตามปกติ… ${Math.ceil(30-el)} วินาที`:`ยิ้มให้กว้างที่สุด… ${Math.ceil(35-el)} วินาที`;
+   if(start&&el>=35)done();else requestAnimationFrame(loop)};loop()});
+  const r=blinks(T,BL),sm=Math.max(0,smile-mean(base))*100;tx.textContent='เสร็จแล้ว';
+  Object.assign(B(),{fBlink:r.rate,fSmile:sm});cmp2();o.innerHTML=dl([['จำนวนครั้งที่กะพริบ',r.n],['กะพริบตาต่อนาที',f2(r.rate,1)],['ระดับการยิ้ม',f2(sm,0)+' / 100']])+'<p class="h" style="margin-top:8px">ในโรคพาร์กินสัน การกะพริบตาอาจน้อยลงและสีหน้าแสดงออกได้น้อยลง ผลขึ้นกับแสงและมุมกล้อง</p>';
+ }catch(e){tx.textContent='ใช้กล้องไม่ได้';o.innerHTML=err('เปิดกล้องหรือโหลดตัวตรวจจับใบหน้าไม่ได้ ถ้าเปิดหน้านี้ในหน้าตัวอย่างของ Claude กล้องจะถูกปิดไว้ ให้เปิดจากลิงก์เว็บไซต์ (https) แทน และกดอนุญาตให้ใช้กล้อง')}
+ finally{st?.getTracks().forEach(t=>t.stop());b.disabled=false;b.textContent='ทดสอบอีกครั้ง'}};
+}
+</script>
+<script>
+{
 // 3D progress scene: a spiral ribbon that grows with answers toward a tulip (Parkinson's symbol) that blooms at 100%.
 // Lighting: sky/ground fill, one warm shadow-casting key, cool rim, faint red bounce under the flower.
 const fig=document.getElementById('fig'),cv=document.getElementById('gl');
@@ -493,8 +645,8 @@ const LV={high:'ควรพบแพทย์',mid:'ควรสังเกต
 const fx=(x,d=1)=>Number.isFinite(x)?x.toFixed(d):'-';
 function snapTests(){const R=window.pdR||{R:{},L:{}},o={};for(const h of['R','L']){const r=R[h],s={};
  if(r.sp)Object.assign(s,{spDev:r.sp.dev,spWob:r.sp.wob});if(r.tp)Object.assign(s,{tpRate:r.tp.rate,tpDec:r.tp.dec,tpCv:r.tp.cv});
- for(const k of['rest','post'])if(r[k])Object.assign(s,{[k+'Amp']:Math.hypot(...r[k].rms),[k+'Hz']:r[k].peak});o[h]=s}return o}
-const hasTests=t=>Object.keys(t.R).length+Object.keys(t.L).length>0;
+ for(const k of['rest','post'])if(r[k])Object.assign(s,{[k+'Amp']:Math.hypot(...r[k].rms),[k+'Hz']:r[k].peak});o[h]=s}o.B={...(R.B||{})};return o}
+const hasTests=t=>Object.keys(t.R).length+Object.keys(t.L).length+Object.keys(t.B||{}).length>0;
 function msg(t,bad){document.querySelectorAll('.actmsg').forEach(p=>{p.textContent=t;p.style.color=bad?'var(--red)':''})}
 function save(){const q=window.pdCalc?.(),t=snapTests();
  if(!(q&&q.done)&&!hasTests(t)){msg('ยังไม่มีผลให้บันทึก ให้ตอบคำถามหรือทำแบบทดสอบก่อน',1);return}
@@ -502,8 +654,8 @@ function save(){const q=window.pdCalc?.(),t=snapTests();
  if(!store(h.slice(0,50))){msg('บันทึกไม่ได้ เบราว์เซอร์นี้ปิดการเก็บข้อมูลไว้',1);return}
  msg('บันทึกแล้ว');$('histd').open=true;render()}
 const pair=(t,k,d)=>`${fx(t.R[k],d)} / ${fx(t.L[k],d)}`;
-function rows(h){return h.map(r=>`<tr><td>${r.t}</td><td class="${r.q?'lv-'+r.q.lv:''}">${r.q?LV[r.q.lv]:'-'}</td><td>${r.q?r.q.m:'-'}${r.q?`<span class="hb" style="width:${r.q.m*6}px"></span>`:''}</td><td>${r.q?r.q.n:'-'}</td><td>${pair(r.tests,'tpRate')}</td><td>${pair(r.tests,'spWob',2)}</td><td>${pair(r.tests,'restHz')}</td></tr>`).join('')}
-const HEAD='<tr><th>วันที่</th><th>ผลแบบสำรวจ</th><th>ใช่ (การเคลื่อนไหว)</th><th>ใช่ (นอกการเคลื่อนไหว)</th><th>เคาะนิ้ว ขวา / ซ้าย</th><th>ก้นหอยสั่น ขวา / ซ้าย</th><th>สั่นขณะพัก ขวา / ซ้าย (Hz)</th></tr>';
+function rows(h){return h.map(r=>`<tr><td>${r.t}</td><td class="${r.q?'lv-'+r.q.lv:''}">${r.q?LV[r.q.lv]:'-'}</td><td>${r.q?r.q.m:'-'}${r.q?`<span class="hb" style="width:${r.q.m*6}px"></span>`:''}</td><td>${r.q?r.q.n:'-'}</td><td>${pair(r.tests,'tpRate')}</td><td>${pair(r.tests,'spWob',2)}</td><td>${pair(r.tests,'restHz')}</td><td>${fx(r.tests.B?.gaitCad,0)}</td><td>${fx(r.tests.B?.tugT)}</td><td>${fx(r.tests.B?.fBlink)}</td></tr>`).join('')}
+const HEAD='<tr><th>วันที่</th><th>ผลแบบสำรวจ</th><th>ใช่ (การเคลื่อนไหว)</th><th>ใช่ (นอกการเคลื่อนไหว)</th><th>เคาะนิ้ว ขวา / ซ้าย</th><th>ก้นหอยสั่น ขวา / ซ้าย</th><th>สั่นขณะพัก ขวา / ซ้าย (Hz)</th><th>เดิน ก้าว/นาที</th><th>TUG (วินาที)</th><th>กะพริบตา/นาที</th></tr>';
 function render(){const h=load(),b=$('hbody');b.innerHTML=h.length?`<div class="scroll"><table class="htab"><thead>${HEAD}</thead><tbody>${rows(h)}</tbody></table></div>`:'<p class="h" style="margin-top:12px">ยังไม่มีผลที่บันทึกไว้</p>'}
 let armed=0;$('hclear').onclick=()=>{const b=$('hclear');
  if(!armed){armed=setTimeout(()=>{armed=0;b.textContent='ลบข้อมูลที่บันทึกทั้งหมด'},4000);b.textContent='กดอีกครั้งเพื่อยืนยันการลบ';return}
@@ -524,6 +676,7 @@ async function pdf(btn){const q=window.pdCalc?.(),t=snapTests(),h=load(),d=new D
  ${q.yes.length?`<ul style="margin:4px 0 18px;padding-left:1.2em">${q.yes.map(y=>`<li>${y.i}. ${y.t}</li>`).join('')}</ul>`:''}`:''}
  ${hasTests(t)?`<h2 style="font:600 19px Anuphan,sans-serif;margin:0">ผลเปรียบเทียบซ้าย/ขวา</h2><table class="htab" ${TB}><thead><tr><th>การทดสอบ</th><th style="text-align:right">มือขวา</th><th style="text-align:right">มือซ้าย</th></tr></thead><tbody>
  ${tr('spDev','ก้นหอย: ความเบี่ยงจากเส้น (%)')}${tr('spWob','ก้นหอย: ความสั่นของเส้น (%)',2)}${tr('tpRate','เคาะนิ้ว: ครั้งต่อวินาที')}${tr('tpCv','เคาะนิ้ว: จังหวะไม่สม่ำเสมอ (CV)',2)}${tr('restAmp','สั่นขณะพัก: ความแรง (m/s²)',3)}${tr('restHz','สั่นขณะพัก: ความถี่เด่น (Hz)')}${tr('postAmp','สั่นขณะเหยียดแขน: ความแรง (m/s²)',3)}${tr('postHz','สั่นขณะเหยียดแขน: ความถี่เด่น (Hz)')}</tbody></table>`:''}
+ ${Object.keys(t.B||{}).length?`<h2 style="font:600 19px Anuphan,sans-serif;margin:0">ผลการทดสอบการเดิน การทรงตัว เสียง และใบหน้า</h2><table class="htab" ${TB}><thead><tr><th>การทดสอบ</th><th style="text-align:right">ผล</th><th style="text-align:right">ช่วงอ้างอิงโดยประมาณ</th></tr></thead><tbody>${(window.PDB_ROWS||[]).filter(([k])=>Number.isFinite(t.B[k])).map(([k,l,d,ref])=>`<tr><td>${l}</td><td style="text-align:right">${fx(t.B[k],d)}</td><td style="text-align:right">${ref}</td></tr>`).join('')}</tbody></table>`:''}
  ${h.length?`<h2 style="font:600 19px Anuphan,sans-serif;margin:0">ผลที่บันทึกไว้ในเครื่องนี้</h2><table class="htab" ${TB} style="font-size:13px"><thead>${HEAD}</thead><tbody>${rows(h.slice(0,12))}</tbody></table>`:''}
  <p style="color:#4f5d56;font-size:13px;margin-top:10px">ผลนี้คำนวณในเครื่องของคุณเท่านั้น และจะไม่ถูกเก็บไว้ เว้นแต่คุณกดบันทึก ไม่ใช่การวินิจฉัยทางการแพทย์</p>`;
  rep.querySelectorAll('.hb').forEach(x=>x.style.background='#c4122f');
@@ -555,6 +708,47 @@ $('installBtn').onclick=async()=>{if(!ip)return;ip.prompt();await ip.userChoice.
 {
 // Thai is the source text; English is applied to rendered text nodes (incl. ones scripts add later).
 const EN={
+'การเดิน การทรงตัว เสียง และใบหน้า':'Walking, balance, voice and face','การใช้มือ':'Hand tests','ความปลอดภัย':'Safety',
+'ทำแบบทดสอบการเดิน ลุกเดิน และการทรงตัว เฉพาะเมื่อมีคนอยู่ใกล้ ๆ คอยประคอง บนพื้นเรียบไม่ลื่น ไม่มีสิ่งกีดขวาง ถ้าเคยหกล้มบ่อย ทรงตัวไม่ได้ หรือรู้สึกเวียนศีรษะ ให้ข้ามแบบทดสอบเหล่านี้ และหยุดทันทีเมื่อรู้สึกไม่มั่นคง':'Do the walking, Up-and-Go and balance tests only with someone next to you, on a flat, non-slippery floor with nothing in the way. If you fall often, cannot keep your balance or feel dizzy, skip these tests, and stop at once if you feel unsteady.',
+'4. การเดิน 10 เมตร':'4. 10-metre walk',
+'กดเริ่ม แล้วเดินตรงไป 10 เมตรด้วยความเร็วปกติ เมื่อถึงแล้วหยุดยืนนิ่ง แล้วกดหยุด ระบบจะนับก้าว ความสม่ำเสมอ และการแกว่งแขน':'Tap Start, then walk 10 metres in a straight line at your normal pace. When you get there, stand still and tap Stop. It counts steps, step regularity and arm swing.',
+'ถือมือถือในมือ แกว่งแขนตามปกติ':'Phone in hand, swing arms normally','ใส่กระเป๋ากางเกง':'Phone in trouser pocket','เริ่มเดิน':'Start walking',
+'5. ลุกเดินกลับตัว (Timed Up and Go)':'5. Timed Up and Go',
+'นั่งเก้าอี้มีพนักพิง ถือมือถือแนบอก กดเริ่ม เมื่อได้ยินเสียงสัญญาณให้ลุกขึ้น เดิน 3 เมตร กลับตัว เดินกลับมานั่ง แล้วกดหยุด':'Sit on a chair with a backrest, holding the phone against your chest. Tap Start. At the beep, stand up, walk 3 metres, turn, walk back, sit down, then tap Stop.',
+'มีคนยืนข้าง ๆ เสมอ ใช้ไม้เท้าหรืออุปกรณ์ช่วยเดินตามปกติได้':'Always have someone beside you. Use your usual cane or walking aid if you have one.',
+'เริ่ม':'Start','6. การทรงตัวยืนนิ่ง':'6. Standing balance',
+'ยืนเท้าชิดกัน ใช้มือทั้งสองแนบมือถือไว้กลางอก กดเริ่ม ยืนลืมตา 30 วินาที เมื่อได้ยินเสียงสัญญาณสองครั้งให้หลับตาอีก 30 วินาที เสียงสามครั้งคือจบ':'Stand with feet together, holding the phone to the middle of your chest with both hands. Tap Start and stand with eyes open for 30 seconds. At two beeps, close your eyes for another 30 seconds. Three beeps means done.',
+'ต้องมีคนยืนข้าง ๆ คอยประคองตอนหลับตา ยืนใกล้ผนังหรือมุมห้อง':'Someone must stand beside you to steady you while your eyes are closed. Stand near a wall or corner.',
+'เริ่ม 60 วินาที':'Start 60 seconds','7. ทดสอบเสียง':'7. Voice test',
+'อยู่ในที่เงียบ ถือมือถือห่างปากประมาณหนึ่งคืบ กดเริ่ม แล้วออกเสียง “อา” ยาว ๆ ดังสม่ำเสมอ 6 วินาที ไม่มีการบันทึกเสียงเก็บไว้':'In a quiet place, hold the phone about 20 cm from your mouth. Tap Start and say a long, steady “ah” for 6 seconds. No audio is recorded or kept.',
+'กราฟความดังของเสียง':'Voice loudness chart','เริ่มออกเสียง 6 วินาที':'Start 6-second “ah”',
+'8. ใบหน้า: กะพริบตาและสีหน้า':'8. Face: blinking and expression',
+'วางมือถือให้กล้องเห็นใบหน้าชัด มองกล้องตามปกติ 30 วินาที (ระบบนับการกะพริบตา) จากนั้นเมื่อมีข้อความขึ้น ให้ยิ้มกว้างที่สุด 5 วินาที ไม่มีการบันทึกภาพ':'Place the phone so the camera sees your face clearly. Look at the camera normally for 30 seconds (blinks are counted), then when prompted smile as widely as you can for 5 seconds. No images are recorded.',
+'ผลการทดสอบการเดิน การทรงตัว เสียง และใบหน้า':'Walking, balance, voice and face results','ผล':'Result','ช่วงอ้างอิงโดยประมาณ':'Approximate reference',
+'ช่วงอ้างอิงมาจากงานวิจัยในผู้ใหญ่ทั่วไป ใช้ดูคร่าว ๆ เท่านั้น ค่าจากมือถือแต่ละรุ่นต่างกันมาก ให้ดูแนวโน้มเมื่อทำซ้ำในเครื่องเดิม':'Reference ranges come from studies of adults in general and are only a rough guide. Values differ a lot between phones; look at trends when repeating on the same device.',
+'เดิน: ก้าวต่อนาที':'Walk: steps per minute','เดิน: ความเร็ว (เมตร/วินาที)':'Walk: speed (m/s)','เดิน: ความไม่สม่ำเสมอของก้าว (%)':'Walk: step irregularity (%)','เดิน: การแกว่งแขน (องศา/วินาที)':'Walk: arm swing (°/s)',
+'TUG: เวลารวม (วินาที)':'TUG: total time (s)','TUG: ช่วงกลับตัว (วินาที)':'TUG: turn duration (s)','ทรงตัว ลืมตา: การโยก (m/s²)':'Balance, eyes open: sway (m/s²)','ทรงตัว หลับตา: การโยก (m/s²)':'Balance, eyes closed: sway (m/s²)','ทรงตัว: หลับตา ÷ ลืมตา':'Balance: closed ÷ open',
+'เสียง: ความดังเฉลี่ย (dB เทียบกับเต็มสเกล)':'Voice: average loudness (dBFS)','เสียง: ระดับเสียง (Hz)':'Voice: pitch (Hz)','เสียง: ความสั่นของระดับเสียง (%)':'Voice: pitch instability (%)','เสียง: ความสั่นของความดัง (%)':'Voice: loudness instability (%)',
+'ใบหน้า: กะพริบตาต่อนาที':'Face: blinks per minute','ใบหน้า: ระดับการยิ้ม (0–100)':'Face: smile strength (0–100)',
+'ประมาณ 100–120':'about 100–120','ประมาณ 1.0–1.4':'about 1.0–1.4','ต่ำกว่าประมาณ 4':'below about 4','น้อยกว่า 12':'under 12','ประมาณ 10–20':'about 10–20',
+'เตรียมตัว…':'Get ready…','เริ่มเดินได้เลย':'Start walking now','หยุด (เมื่อเดินครบ 10 เมตร)':'Stop (after 10 metres)','เดินอีกครั้ง':'Walk again',
+'ตรวจจับก้าวได้น้อยเกินไป ลองเดินอีกครั้งโดยถือมือถือให้มั่นคง':'Too few steps detected. Walk again holding the phone firmly.',
+'จำนวนก้าว':'Steps','ก้าวต่อนาที':'Steps per minute','ความเร็วโดยประมาณ':'Approximate speed','ความไม่สม่ำเสมอของก้าว':'Step irregularity','การแกว่งแขน':'Arm swing',
+'ลุก เดิน 3 เมตร กลับตัว แล้วกลับมานั่ง':'Stand, walk 3 m, turn, walk back and sit','หยุด (เมื่อนั่งลงแล้ว)':'Stop (once seated)',
+'ตรวจจับการเคลื่อนไหวไม่ได้ ลองใหม่โดยถือมือถือแนบอกตลอดการทดสอบ':'No movement detected. Try again holding the phone to your chest the whole time.',
+'เวลารวม':'Total time','ช่วงกลับตัว':'Turn duration',
+'เวลาตั้งแต่ 12 วินาทีขึ้นไปสัมพันธ์กับความเสี่ยงหกล้มในผู้สูงอายุ ควรปรึกษาแพทย์':'12 seconds or more is linked to a higher fall risk in older adults. Consider talking to a doctor.',
+'การโยก ลืมตา':'Sway, eyes open','การโยก หลับตา':'Sway, eyes closed','หลับตา ÷ ลืมตา':'Closed ÷ open',
+'ใช้ไมโครโฟนไม่ได้ ถ้าเปิดในหน้าตัวอย่างของ Claude ไมโครโฟนจะถูกปิดไว้ ให้เปิดจากลิงก์เว็บไซต์ (https) และกดอนุญาต':'Microphone unavailable. It is blocked in the Claude preview; open the website (https) link and allow microphone access.',
+'ไม่ได้ยินเสียง “อา” ชัดพอ ลองออกเสียงดังขึ้นในที่เงียบ':'The “ah” was not clear enough. Try louder in a quiet place.',
+'ความดังเฉลี่ย':'Average loudness','ความดังแกว่ง':'Loudness variation','ระดับเสียง':'Pitch','ความสั่นของระดับเสียง':'Pitch instability','ความสั่นของความดัง':'Loudness instability','ช่วงที่มีเสียง':'Voiced time',
+'ค่าโดยประมาณ ขึ้นกับไมโครโฟนและระยะห่าง ใช้เทียบกับครั้งก่อนในเครื่องเดิม':'Approximate values that depend on the microphone and distance. Compare with earlier results on the same device.',
+'กำลังโหลดตัวตรวจจับใบหน้า…':'Loading face detector…','ให้กล้องเห็นใบหน้าทั้งหมด':'Show your whole face to the camera',
+'จำนวนครั้งที่กะพริบ':'Blinks','กะพริบตาต่อนาที':'Blinks per minute','ระดับการยิ้ม':'Smile strength',
+'ในโรคพาร์กินสัน การกะพริบตาอาจน้อยลงและสีหน้าแสดงออกได้น้อยลง ผลขึ้นกับแสงและมุมกล้อง':"In Parkinson's, blinking may be less frequent and facial expression reduced. Results depend on lighting and camera angle.",
+'เปิดกล้องหรือโหลดตัวตรวจจับใบหน้าไม่ได้ ถ้าเปิดหน้านี้ในหน้าตัวอย่างของ Claude กล้องจะถูกปิดไว้ ให้เปิดจากลิงก์เว็บไซต์ (https) แทน และกดอนุญาตให้ใช้กล้อง':'Could not open the camera or load the face detector. The camera is blocked in the Claude preview; open the website (https) link instead and allow camera access.',
+'เดิน ก้าว/นาที':'Walk steps/min','TUG (วินาที)':'TUG (s)','กะพริบตา/นาที':'Blinks/min',
+'(ความเร็วการเดิน)':'(gait speed)','และ CDC STEADI: TUG ตั้งแต่ 12 วินาทีขึ้นไปเสี่ยงหกล้ม':'and CDC STEADI: a TUG of 12 s or more indicates fall risk','(เดิน ทรงตัว เสียง ด้วยมือถือ)':'(gait, balance and voice with a smartphone)','(การออกเสียง “อา” ยาว)':'(sustained “ah” phonation)','(อัตราการกะพริบตา)':'(blink rate)',
 'ก่อนหน้า':'Back','ถัดไป':'Next','ดูทุกข้อในหน้าเดียว':'Show all questions on one page','ตอบทีละข้อ':'One question at a time',
 'ผลนี้คำนวณในเครื่องของคุณเท่านั้น และจะไม่ถูกเก็บไว้ เว้นแต่คุณกดบันทึก ไม่ใช่การวินิจฉัยทางการแพทย์':'This result is calculated only on your device and is not kept unless you tap Save. It is not a medical diagnosis.',
 'บันทึกผลนี้ไว้ในเครื่อง':'Save this result on this device',
@@ -713,7 +907,7 @@ const EN={
 'อัตราสุ่มตัวอย่าง':'Sample rate',
 'อาการสั่นขณะพักของพาร์กินสันมักอยู่ราว 4–6 Hz ส่วนการสั่นตามธรรมชาติของมือมักเบามากและไม่มีความถี่เด่นชัด':"Parkinson's rest tremor is usually around 4–6 Hz. Normal hand tremor is very small with no clear main frequency.",
 };
-const RX=[[/^ข้อ (\d+) \/ (\d+)$/,'Question $1 of $2'],[/^(\d+) \/ (\d+) (.+)$/,(m,a,b,t)=>a+' / '+b+' '+(EN[t]||t)],[/^ตอบแล้ว (\d+) จาก (\d+) ข้อ$/,'$1 of $2 answered'],[/^เคาะต่อไป… เหลือ (\d+) วินาที$/,'Keep tapping… $1 s left'],[/^กำลังวัด… (\d+) วินาที$/,'Measuring… $1 s'],[/^(\d+(?:\.\d+)?) ครั้ง\/วินาที$/,'$1 per second'],[/^(\d+)\. (.+)$/,(m,n,t)=>n+'. '+(EN[t]||t)]];
+const RX=[[/^เตรียมลุก… (\d+)$/,'Get ready to stand… $1'],[/^(ลืมตา|หลับตา) กำลังวัด… (\d+) วินาที$/,(m,e,n)=>(e==='ลืมตา'?'Eyes open':'Eyes closed')+', measuring… '+n+' s'],[/^มองกล้องตามปกติ… (\d+) วินาที$/,'Look at the camera normally… $1 s'],[/^ยิ้มให้กว้างที่สุด… (\d+) วินาที$/,'Smile as widely as you can… $1 s'],[/^ข้อ (\d+) \/ (\d+)$/,'Question $1 of $2'],[/^(\d+) \/ (\d+) (.+)$/,(m,a,b,t)=>a+' / '+b+' '+(EN[t]||t)],[/^ตอบแล้ว (\d+) จาก (\d+) ข้อ$/,'$1 of $2 answered'],[/^เคาะต่อไป… เหลือ (\d+) วินาที$/,'Keep tapping… $1 s left'],[/^กำลังวัด… (\d+) วินาที$/,'Measuring… $1 s'],[/^(\d+(?:\.\d+)?) ครั้ง\/วินาที$/,'$1 per second'],[/^(\d+)\. (.+)$/,(m,n,t)=>n+'. '+(EN[t]||t)]];
 const KEYS=Object.keys(EN).sort((a,b)=>b.length-a.length),TH=/[฀-๿]/;
 function tr(s){const k=s.trim();if(!TH.test(k))return s;if(EN[k])return s.replace(k,EN[k]);for(const[r,v]of RX)if(r.test(k))return s.replace(k,k.replace(r,v));let o=s;for(const x of KEYS)if(o.includes(x))o=o.split(x).join(EN[x]);return o}
 const orig=new WeakMap(),oattr=new WeakMap(),ATTR=['aria-label','title'];let lang='th';
