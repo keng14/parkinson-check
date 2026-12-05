@@ -91,7 +91,7 @@ ul.list{padding-left:1.2em}ul.list li{margin:4px 0}
 .out .err{color:var(--warnink);background:var(--warn);padding:10px 12px;border-radius:8px}
 .cmp{width:100%;border-collapse:collapse;background:var(--bg);border-radius:10px}
 .cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}.cmp td+td,.cmp th+th{text-align:right;white-space:nowrap}
-@media(max-width:600px){.tally{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tally div{padding:10px}.tally b{font-size:26px}.tally span{font-size:13px;display:block;line-height:1.35}.cmp th,.cmp td{padding:8px 6px;font-size:14px}.verdict{padding:18px}.verdict h3{font-size:22px}.tcard{padding:16px}}
+@media(max-width:600px){.tally{grid-template-columns:1fr;gap:8px}.tally div{padding:10px 14px;display:flex;align-items:center;gap:14px}.tally b{font-size:26px;flex:none;min-width:3.2em}.tally span{font-size:15px;line-height:1.4}.cmp th,.cmp td{padding:8px 6px;font-size:14px}.verdict{padding:18px}.verdict h3{font-size:22px}.tcard{padding:16px}}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .lang{display:inline-flex;flex:none;border:1.5px solid var(--line);border-radius:999px;padding:3px;background:var(--bg)}
 .lang button{font:600 15px "IBM Plex Sans Thai",sans-serif;min-width:52px;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -106,7 +106,7 @@ ul.list{padding-left:1.2em}ul.list li{margin:4px 0}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.acts .btn{width:auto;margin:0;padding:12px 20px}
 .btn.danger{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,var(--line))}
 .actmsg{min-height:1.5em;color:var(--leaf);font-weight:600;margin:8px 0 0}
-.htab{width:100%;border-collapse:collapse;margin-top:12px}.htab th,.htab td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.htab{width:100%;border-collapse:separate;border-spacing:0;margin-top:12px}.htab th:first-child,.htab td:first-child{position:sticky;left:0;background:var(--bg);z-index:1;box-shadow:1px 0 0 var(--line)}.htab th,.htab td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 .hb{display:inline-block;height:8px;border-radius:4px;background:var(--red);margin-left:6px;vertical-align:middle}
 .lv-high{color:var(--red);font-weight:600}.lv-mid{color:var(--warnink);font-weight:600}.lv-low{color:var(--leaf);font-weight:600}
 #installBtn{font:600 15px "IBM Plex Sans Thai",sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--leaf);background:var(--leafbg);color:var(--leaf);cursor:pointer}
@@ -641,19 +641,21 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const css=v=>{fig.style.color=`var(${v})`;return getComputedStyle(fig).color};
 import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js').then(T=>{
  const r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'low-power'});
- r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;
+ const coarse=matchMedia('(pointer: coarse)').matches;r.setPixelRatio(Math.min(devicePixelRatio,coarse?1.5:2));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;
  r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
  const sc=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,50),camBase=new T.Vector3(0,6.9,8.4),look=new T.Vector3(0,.6,0);
  cam.position.copy(camBase);cam.lookAt(look);
  const hemi=new T.HemisphereLight(0xf4fbff,0x7d9a86,1.0);sc.add(hemi);
  const key=new T.DirectionalLight(0xffe9d2,2.8);key.position.set(3.2,7.5,2.6);key.castShadow=true;
- key.shadow.mapSize.set(1024,1024);key.shadow.radius=4;key.shadow.bias=-.0004;key.shadow.normalBias=.02;
+ key.shadow.mapSize.setScalar(coarse?768:1024);key.shadow.radius=4;key.shadow.bias=-.0004;key.shadow.normalBias=.02;
  Object.assign(key.shadow.camera,{left:-3.3,right:3.3,top:3.3,bottom:-3.3,near:2,far:16});sc.add(key);
  const rim=new T.DirectionalLight(0xcfe3ff,1.1);rim.position.set(-4,3.5,-4.5);sc.add(rim);
  const bounce=new T.PointLight(0xff4d6a,0,2.4,2);bounce.position.set(0,.5,0);sc.add(bounce);
  // pedestal + baked contact shadow so the flower stays grounded even where the shadow map is soft
  const discM=new T.MeshStandardMaterial({roughness:.9}),disc=new T.Mesh(new T.CylinderGeometry(2.7,2.82,.18,96),discM);
  disc.position.y=-.09;disc.receiveShadow=true;sc.add(disc);
+ // clearcoat lip catches the key + rim light so the pedestal edge reads in both themes
+ const lip=new T.Mesh(new T.TorusGeometry(2.76,.035,10,120),new T.MeshPhysicalMaterial({color:0xdfe7e2,roughness:.25,clearcoat:1,metalness:.1}));lip.rotation.x=Math.PI/2;lip.position.y=.005;sc.add(lip);
  const aoC=document.createElement('canvas');aoC.width=aoC.height=128;{const g=aoC.getContext('2d'),gr=g.createRadialGradient(64,64,2,64,64,64);gr.addColorStop(0,'rgba(10,30,20,.45)');gr.addColorStop(1,'rgba(10,30,20,0)');g.fillStyle=gr;g.fillRect(0,0,128,128)}
  const ao=new T.Mesh(new T.PlaneGeometry(1.3,1.3),new T.MeshBasicMaterial({map:new T.CanvasTexture(aoC),transparent:true,depthWrite:false}));ao.rotation.x=-Math.PI/2;ao.position.y=.004;sc.add(ao);
  const theme=()=>{discM.color.set(css('--card'));hemi.intensity=discM.color.getHSL({}).l<.3?.65:1};theme();
@@ -681,7 +683,7 @@ import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js').then(
  for(const s of[1,-1]){const lf=new T.Mesh(new T.SphereGeometry(.1,16,12),greenM);lf.scale.set(.9,3.2,.25);lf.position.set(.11*s,.32,0);lf.rotation.z=-.5*s;lf.castShadow=true;tulip.add(lf)}
  tulip.scale.setScalar(1.35);g.add(tulip);
 
- let shown=0,target=window.pdP||0,vis=true,raf=0,pulse=0,px=0,py=0,tx=0,ty=0;
+ let ang=0,lt=0,act=performance.now(),shown=0,target=window.pdP||0,vis=true,raf=0,pulse=0,px=0,py=0,tx=0,ty=0;
  // one pebble per movement test on the pedestal rim; lights up green when that test has a result
  const pebG=new T.SphereGeometry(.16,20,14),pebs=[],pebOff=new T.Color(0xb9c4be),pebOn=new T.Color(0x3c8a4b);for(let i=0;i<8;i++){const a=Math.PI/2-(i-3.5)*.3,m=new T.Mesh(pebG,new T.MeshPhysicalMaterial({color:0xb9c4be,roughness:.6,clearcoat:.4,emissive:0x2f9a46,emissiveIntensity:0}));
   m.scale.set(1,.55,1);m.position.set(2.42*Math.cos(a),.05,2.42*Math.sin(a));m.castShadow=true;sc.add(m);pebs.push({m,on:0,to:0})}
@@ -699,11 +701,11 @@ import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js').then(
   let pb=0;for(const q of pebs){q.on+=(q.to-q.on)*(still?1:.1);if(Math.abs(q.to-q.on)<.002)q.on=q.to;else pb=1;q.m.material.emissiveIntensity=.85*q.on;q.m.material.color.copy(pebOff).lerp(pebOn,q.on);q.m.position.y=.05+.06*Math.sin(q.on*Math.PI)}
   pulse*=still?0:.9;tulip.scale.setScalar(1.35*(1+.07*Math.sin(pulse*Math.PI)));
   px+=(tx-px)*.06;py+=(ty-py)*.06;cam.position.set(camBase.x+px*1.4,camBase.y-py*.8,camBase.z);cam.lookAt(look);
-  if(!still){g.rotation.y=t*.00012;tulip.rotation.z=Math.sin(t*.0012)*.03}
+  const dt=lt?Math.min(50,t-lt):16;lt=t;if(!still){ang+=dt*.00012;g.rotation.y=ang;tulip.rotation.z=Math.sin(t*.0012)*.03}
   r.render(sc,cam);
   const busy=pb||Math.abs(target-shown)>0||pulse>.01||Math.abs(tx-px)+Math.abs(ty-py)>.002;
-  if(vis&&(!still||busy))raf=requestAnimationFrame(frame)}
- function kick(){if(!raf&&vis)raf=requestAnimationFrame(frame)}
+  if(vis&&((!still&&performance.now()-act<20000)||busy))raf=requestAnimationFrame(frame);else lt=0}
+ function kick(){act=performance.now();if(!raf&&vis)raf=requestAnimationFrame(frame)}
  addEventListener('pdprogress',e=>{if(e.detail>target)pulse=1;target=e.detail;kick()});
  size();kick();fig.classList.add('gl');
 }).catch(()=>{/* keep the flat SVG spiral */});
