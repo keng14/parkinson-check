@@ -174,6 +174,19 @@ form.step .stepbar{display:block}
 .tcard.done>h3::after{content:'✓';color:var(--leaf);margin-left:8px}
 td.empty{color:var(--mut);text-align:center!important;padding:18px 10px}
 @media(prefers-reduced-motion:reduce){.dplay{display:none}}
+/* each section has its own hue: tinted header band, coloured icon, matching left rule while open */
+:root{--k-g:light-dark(#1f5fa8,#7fb2ef);--k-m:light-dark(#2f6b3a,#7fc48b);--k-n:light-dark(#6b3fa0,#c3a2ee);--k-t:light-dark(#b0480f,#f5a46b);--k-h:light-dark(#0f6f73,#6fcfd2);--k-r:light-dark(#5a5f66,#b3b9c0)}
+.k-g{--k:var(--k-g)}.k-m{--k:var(--k-m)}.k-n{--k:var(--k-n)}.k-t{--k:var(--k-t)}.k-h{--k:var(--k-h)}.k-r{--k:var(--k-r)}
+.fold>summary{background:color-mix(in srgb,var(--k,var(--mut)) 11%,var(--bg));border:1px solid color-mix(in srgb,var(--k,var(--mut)) 30%,var(--bg));border-left:6px solid var(--k,var(--mut));border-radius:12px;padding:10px 14px}
+.fold>summary h2{color:var(--k,var(--ink))}
+.fold>summary .ico{flex:none;width:40px;height:40px;border-radius:50%;background:var(--k,var(--mut));display:grid;place-items:center}
+.fold>summary .ico svg{width:22px;height:22px;fill:none;stroke:var(--bg);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fold>summary::after{border-color:var(--k,var(--mut))}
+.fold[open]>summary{margin-bottom:14px}
+.fold[open]{border-left:3px solid color-mix(in srgb,var(--k,var(--mut)) 40%,transparent);padding-left:14px}
+.fold[open]>summary{margin-left:-17px}
+.fold .sc{background:var(--bg);color:var(--k,var(--mut));border:1px solid color-mix(in srgb,var(--k,var(--mut)) 35%,var(--bg))}
+@media(max-width:600px){.fold>summary h2{font-size:21px}.fold>summary .ico{width:34px;height:34px}.fold[open]{padding-left:10px}.fold[open]>summary{margin-left:-13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -181,8 +194,8 @@ td.empty{color:var(--mut);text-align:center!important;padding:18px 10px}
   <div class="top"><h1>แบบสำรวจอาการเบื้องต้น<br>โรคพาร์กินสัน</h1><div class="tops"><button type="button" id="installBtn" hidden>ติดตั้งเป็นแอป</button><div class="lang" role="group" aria-label="Language / ภาษา" translate="no"><button type="button" data-l="th" aria-pressed="true">ไทย</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div></div>
   <p class="lead">ตอบคำถาม 19 ข้อเกี่ยวกับอาการที่สังเกตได้ในช่วงหลายเดือนที่ผ่านมา ใช้เวลาประมาณ 5 นาที คำตอบอยู่ในเครื่องของคุณเท่านั้น ไม่มีการส่งข้อมูลไปที่ใด และจะบันทึกไว้ในเครื่องเฉพาะเมื่อคุณกดบันทึก</p>
   <div class="notice" role="note"><b>โปรดทราบ</b><span>แบบสำรวจนี้ไม่ใช่การวินิจฉัยโรค และไม่สามารถบอกได้ว่าคุณเป็นหรือไม่เป็นโรคพาร์กินสัน การวินิจฉัยต้องทำโดยแพทย์ผู้เชี่ยวชาญด้านระบบประสาทเท่านั้น</span></div>
-  <details class="guide fold" open>
-    <summary><h2>วิธีใช้งาน</h2></summary>
+  <details class="guide fold k-g" open>
+    <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></span><h2>วิธีใช้งาน</h2></summary>
     <ol>
       <li><b>ตอบคำถาม 19 ข้อ</b><span>เลือก ใช่ ไม่ใช่ หรือไม่แน่ใจ ตามอาการในช่วงหลายเดือนที่ผ่านมา ถ้าไม่แน่ใจลองถามคนใกล้ชิด</span></li>
       <li><b>กดปุ่ม “ดูผลสรุป”</b><span>ปุ่มสีแดงอยู่ด้านขวาบนคอมพิวเตอร์ หรือด้านล่างจอบนมือถือ</span></li>
@@ -210,8 +223,8 @@ td.empty{color:var(--mut);text-align:center!important;padding:18px 10px}
 
 <section class="band" id="result" hidden><div class="wrap" id="res" aria-live="polite"></div></section>
 
-<section class="band tests" id="tests"><div class="wrap"><details class="fold" id="testsd">
-  <summary><h2>แบบทดสอบการเคลื่อนไหว (ทดลอง)</h2></summary>
+<section class="band tests" id="tests"><div class="wrap"><details class="fold k-t" id="testsd">
+  <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><h2>แบบทดสอบการเคลื่อนไหว (ทดลอง)</h2></summary>
   <p class="lead" style="margin-top:4px">วัดการเคลื่อนไหวด้วยหน้าจอสัมผัส กล้อง และเซนเซอร์ของมือถือ ทุกอย่างประมวลผลในเครื่องของคุณ ไม่มีการบันทึกภาพหรือส่งข้อมูลออกไป ตัวเลขที่ได้ใช้ดูแนวโน้มและเปรียบเทียบมือซ้ายกับขวาเท่านั้น ยังไม่มีเกณฑ์ปกติที่ยืนยันแล้ว</p>
   <h3 class="tsub">การใช้มือ</h3>
   <div class="tgrid">
@@ -318,15 +331,15 @@ td.empty{color:var(--mut);text-align:center!important;padding:18px 10px}
   <p class="h" style="margin-top:10px">ช่วงอ้างอิงมาจากงานวิจัยในผู้ใหญ่ทั่วไป ใช้ดูคร่าว ๆ เท่านั้น ค่าจากมือถือแต่ละรุ่นต่างกันมาก ให้ดูแนวโน้มเมื่อทำซ้ำในเครื่องเดิม</p>
 </details></div></section>
 
-<section class="band" id="hist"><div class="wrap"><details class="fold" id="histd">
-  <summary><h2>ผลที่บันทึกไว้ในเครื่องนี้</h2></summary>
+<section class="band" id="hist"><div class="wrap"><details class="fold k-h" id="histd">
+  <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h2>ผลที่บันทึกไว้ในเครื่องนี้</h2></summary>
   <p class="lead" style="margin-top:4px">กดบันทึกหลังทำแบบสำรวจหรือแบบทดสอบ เพื่อดูแนวโน้มเมื่อทำซ้ำในวันอื่น ข้อมูลเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น ไม่มีการส่งออกไป</p>
   <div class="acts"><button type="button" class="btn" data-act="save">บันทึกผลวันนี้</button><button type="button" class="btn ghost" data-act="pdf">ดาวน์โหลด PDF ให้แพทย์ดู</button><button type="button" class="btn ghost danger" id="hclear">ลบข้อมูลที่บันทึกทั้งหมด</button></div>
   <p class="actmsg" role="status"></p>
   <div id="hbody"></div>
 </details></div></section>
-<section class="band src"><div class="wrap"><details class="fold">
-  <summary><h2 style="color:var(--ink)">ที่มาของคำถามและแบบทดสอบ</h2></summary>
+<section class="band src"><div class="wrap"><details class="fold k-r">
+  <summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/></svg></span><h2>ที่มาของคำถามและแบบทดสอบ</h2></summary>
   <p>ข้อคำถามแปลและเรียบเรียงเป็นภาษาไทยจากแบบคัดกรองที่ตีพิมพ์ในวารสารวิชาการ ฉบับแปลนี้ยังไม่ผ่านการศึกษาความแม่นยำในคนไทย และเกณฑ์สรุปผลเป็นเกณฑ์อย่างง่ายที่ใช้แนะนำว่าควรไปพบแพทย์หรือไม่เท่านั้น</p>
   <ol>
     <li>Duarte J, et al. Screening Parkinson's disease: a validated questionnaire of high specificity and sensitivity. <i>Mov Disord</i> 1995;10(5):643–649. (แบบคัดกรอง 9 ข้อที่พัฒนาจากแบบสอบถามของ Tanner และคณะ: ข้อ 1–9) <a href="https://pubmed.ncbi.nlm.nih.gov/?term=Screening+Parkinson%27s+disease+a+validated+questionnaire+of+high+specificity+and+sensitivity">PubMed</a></li>
@@ -375,7 +388,7 @@ const Q=[];S.forEach(s=>s.q.forEach(([t,h])=>Q.push({s:s.id,t,h})));
 const RBD=13,TREMOR=6,N=Q.length;
 const esc=x=>x.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let k=0;
-document.getElementById('qs').innerHTML=S.map(s=>`<details class="sec fold" open><summary><h2>${s.h}</h2><span class="sc" data-s="${s.id}"></span></summary><p class="sub">${s.sub}</p>${s.q.map(([t,h])=>{const i=k++;return `<div class="q" role="radiogroup" aria-labelledby="l${i}"><p class="t" id="l${i}"><span class="n">${i+1}</span>${esc(t)}</p>${h?`<p class="h">${esc(h)}</p>`:''}<div class="opts">${[['y','ใช่'],['n','ไม่ใช่'],['u','ไม่แน่ใจ']].map(([v,l])=>`<label><input type="radio" name="q${i}" id="q${i}${v}" value="${v}"><span>${l}</span></label>`).join('')}</div></div>`}).join('')}</details>`).join('');
+document.getElementById('qs').innerHTML=S.map(s=>`<details class="sec fold k-${s.id}" open><summary><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${s.id==='m'?'<path d="M13 4a1.5 1.5 0 1 0 0 .01M10 21l2-6 3 3v3M9 12l3-3 3 2 3 1M12 9l-1 6"/>':'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'}</svg></span><h2>${s.h}</h2><span class="sc" data-s="${s.id}"></span></summary><p class="sub">${s.sub}</p>${s.q.map(([t,h])=>{const i=k++;return `<div class="q" role="radiogroup" aria-labelledby="l${i}"><p class="t" id="l${i}"><span class="n">${i+1}</span>${esc(t)}</p>${h?`<p class="h">${esc(h)}</p>`:''}<div class="opts">${[['y','ใช่'],['n','ไม่ใช่'],['u','ไม่แน่ใจ']].map(([v,l])=>`<label><input type="radio" name="q${i}" id="q${i}${v}" value="${v}"><span>${l}</span></label>`).join('')}</div></div>`}).join('')}</details>`).join('');
 
 // Archimedes spiral: the drawing test neurologists ask patients to do
 const sp=document.getElementById('sp');
