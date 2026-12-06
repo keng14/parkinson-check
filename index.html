@@ -121,7 +121,9 @@ ul.list{padding-left:1.2em}ul.list li{margin:4px 0}
 .fold>summary:focus-visible{outline:3px solid var(--leaf);outline-offset:4px}
 .fold[open]>summary{margin-bottom:6px}
 .sec.fold{margin-bottom:20px}.sc{flex:none;font:600 15px "IBM Plex Sans Thai",sans-serif;color:var(--mut);background:var(--card);border-radius:999px;padding:2px 10px}
-@media print{details.fold>*{display:block}}
+@media print{details.fold>*{display:block}.printres :is(header,main,.bar,#tests,#hist,.src,.acts,.actmsg){display:none!important}}
+.privacy{background:var(--card);border-left:4px solid var(--k-h);border-radius:10px;padding:12px 16px;margin-top:16px;font-size:15px}.privacy b{margin-right:6px}
+.meaning{margin-top:20px}.meaning>summary h3{margin:0;flex:1;font-size:19px;color:var(--k)}.meaning .list li{margin-bottom:6px}
 @media(min-width:600px) and (max-width:899px){.side .panel{display:grid;grid-template-columns:170px minmax(0,1fr);grid-template-rows:auto auto auto;align-items:center;column-gap:24px}.side .fig{width:170px;grid-row:1/4}.side .count{text-align:left;font-size:22px;align-self:end}.side .tcount{text-align:left}}
 @media(max-width:599px){.top{flex-direction:column-reverse;gap:10px}.tops{align-self:flex-end}h1{font-size:27px}}
 .stepnav{display:none}
@@ -422,13 +424,20 @@ function show(){const {a,m,n,uns,lv,title,txt}=calc();
  <h3 style="font-size:22px;margin-top:24px">สิ่งที่ควรทำต่อ</h3>
  <div class="next"><div><h4>จดอาการไว้</h4><p>เริ่มเป็นเมื่อไร เป็นข้างเดียวหรือสองข้าง เป็นมากขึ้นหรือไม่ ใช้ยาอะไรอยู่บ้าง ข้อมูลนี้ช่วยแพทย์ได้มาก</p></div><div><h4>พบแพทย์ประสาทวิทยา</h4><p>เริ่มได้ที่แผนกอายุรกรรมของโรงพยาบาลใกล้บ้าน แพทย์จะส่งต่อไปยังแพทย์ประสาทวิทยาหากจำเป็น</p></div><div><h4>พาคนใกล้ชิดไปด้วย</h4><p>คนในครอบครัวมักเห็นอาการที่เราไม่ทันสังเกต เช่น ท่าเดิน สีหน้า หรือพฤติกรรมขณะหลับ</p></div></div>
  <div class="emg"><b>ถ้ามีอาการเฉียบพลัน</b> เช่น แขนขาอ่อนแรงครึ่งซีก ปากเบี้ยว พูดไม่ชัดทันที อาจเป็นโรคหลอดเลือดสมอง ให้โทร <b>1669</b> ทันที</div>
- <p style="color:var(--mut);font-size:15px;margin-top:16px">ผลนี้คำนวณในเครื่องของคุณเท่านั้น และจะไม่ถูกเก็บไว้ เว้นแต่คุณกดบันทึก ไม่ใช่การวินิจฉัยทางการแพทย์</p>
- <div class="acts"><button type="button" class="btn" data-act="save">บันทึกผลนี้ไว้ในเครื่อง</button><button type="button" class="btn ghost" data-act="pdf">ดาวน์โหลด PDF ให้แพทย์ดู</button><button type="button" class="btn ghost" id="again">กลับไปแก้คำตอบ</button></div><p class="actmsg" role="status"></p>`;
+ <details class="meaning fold k-g"><summary><h3>ผลนี้หมายถึงอะไร</h3></summary><ul class="list">
+ <li><b>ควรไปพบแพทย์</b> ตอบ “ใช่” อาการด้านการเคลื่อนไหวตั้งแต่ 2 ข้อ หรือมีอาการสั่นขณะพัก หรือแสดงท่าทางตามความฝันขณะหลับ ควรปรึกษาแพทย์ระบบประสาท (ประสาทวิทยา)</li>
+ <li><b>ควรสังเกตอาการ</b> ตอบ “ใช่” อาการด้านการเคลื่อนไหว 1 ข้อ หรืออาการนอกระบบการเคลื่อนไหวตั้งแต่ 2 ข้อ</li>
+ <li><b>ไม่พบอาการเด่น</b> ไม่เข้าเกณฑ์ข้างบน</li></ul>
+ <p class="h">ตัวเลขคือจำนวนข้อที่ตอบ “ใช่” ไม่ใช่คะแนนความเสี่ยง เกณฑ์นี้เป็นเกณฑ์คร่าว ๆ ที่ยังไม่ผ่านการรับรองทางการแพทย์ <b>ผลนี้ไม่ใช่การวินิจฉัยโรค</b> มีเพียงแพทย์เท่านั้นที่วินิจฉัยได้</p></details>
+ <div class="privacy"><b>ข้อมูลของคุณ</b> ผลนี้คำนวณในเครื่องนี้เท่านั้น ไม่มีการส่งไปที่ใด ถ้ากด “บันทึก” ผลจะเก็บไว้ในเบราว์เซอร์ของเครื่องนี้ (ไม่ใช่บนอินเทอร์เน็ต) และลบได้ทุกเมื่อที่หัวข้อ “ผลที่บันทึกไว้ในเครื่องนี้”</div>
+ <div class="acts"><button type="button" class="btn" data-act="save">บันทึกผลนี้ไว้ในเครื่อง</button><button type="button" class="btn ghost" data-act="pdf">ดาวน์โหลด PDF ให้แพทย์ดู</button><button type="button" class="btn ghost" id="prt">พิมพ์ผลนี้</button><button type="button" class="btn ghost" id="again">กลับไปแก้คำตอบ</button><button type="button" class="btn ghost" id="redo">เริ่มทำแบบสำรวจใหม่</button></div><p class="actmsg" role="status"></p>`;
  const r=document.getElementById('result');r.hidden=false;r.scrollIntoView({behavior:'smooth'});
+ document.getElementById('prt').onclick=()=>{document.documentElement.classList.add('printres');print()};
+ document.getElementById('redo').onclick=()=>document.getElementById('reset').click();
  document.getElementById('again').onclick=()=>{if(step)go(0);document.getElementById('f').scrollIntoView({behavior:'smooth'})};
 }
 ['go1','go2'].forEach(id=>document.getElementById(id).onclick=show);
-document.getElementById('reset').onclick=()=>{document.getElementById('f').reset();document.getElementById('result').hidden=true;upd();go(0);window.scrollTo({top:0,behavior:'smooth'})};
+document.getElementById('reset').onclick=()=>{HTMLFormElement.prototype.reset.call(document.getElementById('f'));document.getElementById('result').hidden=true;upd();go(0);window.scrollTo({top:0,behavior:'smooth'})};
 // one-question-at-a-time on phones/tablets (or when chosen); full list on wide screens
 const F=document.getElementById('f'),QS=[...F.querySelectorAll('.q')],mq=matchMedia('(max-width: 899px)');let cur=0,step=false,pref=null;
 try{pref=localStorage.getItem('pdmode')}catch(e){}
@@ -799,6 +808,16 @@ $('installBtn').onclick=async()=>{if(!ip)return;ip.prompt();await ip.userChoice.
 {
 // Thai is the source text; English is applied to rendered text nodes (incl. ones scripts add later).
 const EN={
+'ผลนี้หมายถึงอะไร':'What this result means','ควรไปพบแพทย์':'See a doctor','ควรสังเกตอาการ':'Keep watching','ไม่พบอาการเด่น':'No prominent symptoms',
+' ตอบ “ใช่” อาการด้านการเคลื่อนไหวตั้งแต่ 2 ข้อ หรือมีอาการสั่นขณะพัก หรือแสดงท่าทางตามความฝันขณะหลับ ควรปรึกษาแพทย์ระบบประสาท (ประสาทวิทยา)':' “Yes” to 2 or more movement symptoms, or to shaking at rest, or to acting out dreams in sleep. Talk to a neurologist.',
+'ตอบ “ใช่” อาการด้านการเคลื่อนไหวตั้งแต่ 2 ข้อ หรือมีอาการสั่นขณะพัก หรือแสดงท่าทางตามความฝันขณะหลับ ควรปรึกษาแพทย์ระบบประสาท (ประสาทวิทยา)':'“Yes” to 2 or more movement symptoms, or to shaking at rest, or to acting out dreams in sleep. Talk to a neurologist.',
+'ตอบ “ใช่” อาการด้านการเคลื่อนไหว 1 ข้อ หรืออาการนอกระบบการเคลื่อนไหวตั้งแต่ 2 ข้อ':'“Yes” to 1 movement symptom, or to 2 or more non-movement symptoms.',
+'ไม่เข้าเกณฑ์ข้างบน':'None of the above applies.',
+'ตัวเลขคือจำนวนข้อที่ตอบ “ใช่” ไม่ใช่คะแนนความเสี่ยง เกณฑ์นี้เป็นเกณฑ์คร่าว ๆ ที่ยังไม่ผ่านการรับรองทางการแพทย์':'The numbers count your “Yes” answers; they are not a risk score. These cut-offs are a rough guide and have not been medically validated.',
+'ผลนี้ไม่ใช่การวินิจฉัยโรค':'This result is not a diagnosis.','มีเพียงแพทย์เท่านั้นที่วินิจฉัยได้':'Only a doctor can diagnose.',
+'ข้อมูลของคุณ':'Your data',
+'ผลนี้คำนวณในเครื่องนี้เท่านั้น ไม่มีการส่งไปที่ใด ถ้ากด “บันทึก” ผลจะเก็บไว้ในเบราว์เซอร์ของเครื่องนี้ (ไม่ใช่บนอินเทอร์เน็ต) และลบได้ทุกเมื่อที่หัวข้อ “ผลที่บันทึกไว้ในเครื่องนี้”':'This result is worked out on this device only and is never sent anywhere. If you tap Save, it is kept in this browser on this device (not online) and you can delete it any time under “Results saved on this device”.',
+'พิมพ์ผลนี้':'Print this result','เริ่มทำแบบสำรวจใหม่':'Start the survey again',
 'ตัวอย่าง':'Demo','เริ่มที่จุดกลาง ลากออกตามเส้นจาง ๆ ช้า ๆ โดยไม่ยกนิ้ว':'Start at the centre dot and trace outward along the faint line, slowly, without lifting your finger.','แตะปลายนิ้วโป้งกับนิ้วชี้ แล้วกางออกให้กว้าง ทำให้เร็วและสม่ำเสมอที่สุด':'Tap thumb and index fingertips together, then open them wide, as fast and evenly as you can.','วางมือที่ถือมือถือไว้บนตักนิ่ง ๆ ไม่ต้องเกร็ง หรือยื่นแขนตรงไปข้างหน้าตามที่เลือก':'Rest the hand holding the phone still on your lap without tensing, or hold the arm straight out, as selected.','เดินตรงด้วยความเร็วปกติ แกว่งแขนตามธรรมชาติ แล้วหยุดยืนนิ่งเมื่อถึง':'Walk straight at your normal pace, swing your arms naturally, and stand still when you arrive.','ลุกจากเก้าอี้ เดิน 3 เมตร กลับตัว แล้วเดินกลับมานั่ง':'Stand up from the chair, walk 3 metres, turn around, walk back and sit down.','ยืนเท้าชิด ถือมือถือแนบอก มีคนยืนข้าง ๆ คอยประคอง ช่วงแรกลืมตา ช่วงหลังหลับตา':'Stand with feet together, phone held to your chest, with someone beside you. Eyes open first, then eyes closed.','ถือมือถือห่างปากประมาณหนึ่งคืบ ออกเสียง “อา” ยาวและดังสม่ำเสมอ':'Hold the phone about 20 cm from your mouth and say a long, steady “ah”.','มองกล้องตามปกติและกะพริบตาตามธรรมชาติ แล้วยิ้มให้กว้างที่สุดเมื่อมีข้อความบอก':'Look at the camera and blink naturally, then smile as widely as you can when prompted.',
 'การเดิน การทรงตัว เสียง และใบหน้า':'Walking, balance, voice and face','การใช้มือ':'Hand tests','ความปลอดภัย':'Safety',
 'ทำแบบทดสอบการเดิน ลุกเดิน และการทรงตัว เฉพาะเมื่อมีคนอยู่ใกล้ ๆ คอยประคอง บนพื้นเรียบไม่ลื่น ไม่มีสิ่งกีดขวาง ถ้าเคยหกล้มบ่อย ทรงตัวไม่ได้ หรือรู้สึกเวียนศีรษะ ให้ข้ามแบบทดสอบเหล่านี้ และหยุดทันทีเมื่อรู้สึกไม่มั่นคง':'Do the walking, Up-and-Go and balance tests only with someone next to you, on a flat, non-slippery floor with nothing in the way. If you fall often, cannot keep your balance or feel dizzy, skip these tests, and stop at once if you feel unsteady.',
@@ -1009,6 +1028,7 @@ function walk(root){if(root.nodeType===3){if(!skip(root)&&TH.test(root.data)){or
  do{if(n.nodeType===3){if(!orig.has(n)&&TH.test(n.data)&&!skip(n)){orig.set(n,n.data);n.data=tr(n.data)}}else{for(const a of ATTR){const v=n.getAttribute?.(a);if(v&&TH.test(v)){const m=oattr.get(n)||{};m[a]=v;oattr.set(n,m);n.setAttribute(a,tr(v))}}}}while(n=w.nextNode())}
 function restore(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3&&orig.has(n)){n.data=orig.get(n);orig.delete(n)}else if(oattr.has(n)){for(const[a,v]of Object.entries(oattr.get(n)))n.setAttribute(a,v);oattr.delete(n)}}}
 const mo=new MutationObserver(ms=>{if(lang!=='en')return;for(const m of ms)m.addedNodes.forEach(walk)});
+addEventListener('afterprint',()=>document.documentElement.classList.remove('printres'));
 const tt=document.title;
 function set(l){lang=l;document.documentElement.lang=l;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
  if(l==='en'){walk(document.body);document.title=tr(tt);mo.observe(document.body,{childList:true,subtree:true})}else{mo.disconnect();restore();document.title=tt}
